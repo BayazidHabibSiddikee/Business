@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#08090c" />
+  <title>SwordCLI — A terminal that thinks with you</title>
+  <meta name="description" content="SwordCLI is a local-first AI coding assistant with multi-provider routing, MCP tools, RAG, personas and multi-agent teamwork — all inside your terminal." />
+  <meta property="og:title" content="SwordCLI — A terminal that thinks with you" />
+  <meta property="og:description" content="Multi-provider AI coding assistant with MCP, RAG, personas and team mode. Local-first, MIT licensed." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Icon sprite -->
+  <svg class="sprite" aria-hidden="true" width="0" height="0">
+    <symbol id="i-terminal" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 10l3 2-3 2m5 0h4" /></symbol>
+    <symbol id="i-providers" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M19 5l-3 3M8 16l-3 3"/></symbol>
+    <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11a3 3 0 1 0-1-5.8M18 20c0-2.2-.8-4.2-2-5.6"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v6m6-6v6M6 9h12v3a6 6 0 0 1-12 0V9Zm6 9v3"/></symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 5 1V5a3 3 0 0 0-2-1Zm6 0a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-5 1V5a3 3 0 0 1 2-1Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-2c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.6 1 1.6 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.7-1.4-2.3-.3-4.7-1.2-4.7-5.2 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.7 9.7 0 0 1 5.1 0c2-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 4-2.4 4.9-4.7 5.2.4.3.7 1 .7 2v2.9c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
+  </svg>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="SwordCLI home">
+      <img src="favicon.svg" alt="" width="34" height="34" />
+      <span>SwordCLI</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#features">Features</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#personas">Personas</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-sm btn-ghost" href="https://github.com/BayazidHabibSiddikee/Sword-CLI" target="_blank" rel="noopener">
+      <svg class="ico"><use href="#i-github"/></svg> GitHub
+    </a>
+    <a class="btn btn-sm btn-primary nav-cta" href="#waitlist">Get early access <svg class="ico"><use href="#i-arrow"/></svg></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="glow glow-a"></div><div class="glow glow-b"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow"><span class="pulse"></span> Open source · Local-first · MIT licensed</div>
+          <h1>Your terminal,<br><span class="grad">with a team of specialists.</span></h1>
+          <p class="lede">SwordCLI is an AI coding assistant that lives where you already work. Route between providers, call real tools over MCP, search your codebase with RAG, and put several agents on one problem — without leaving the shell.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#waitlist">Join the waitlist <svg class="ico"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-outline btn-lg" href="#workflow"><svg class="ico"><use href="#i-play"/></svg> See how it works</a>
+          </div>
+          <div class="hero-meta">
+            <span><svg class="ico"><use href="#i-check"/></svg> Node.js 22+</span>
+            <span><svg class="ico"><use href="#i-check"/></svg> Your keys, your machine</span>
+            <span><svg class="ico"><use href="#i-check"/></svg> 330+ regression tests</span>
+          </div>
+        </div>
+
+        <div class="terminal reveal" id="terminal">
+          <div class="term-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="term-title">~/projects/atlas — sword</span>
+            <span class="term-badge">LIVE</span>
+          </div>
+          <div class="term-body" id="termBody" aria-label="SwordCLI terminal demo"></div>
+          <div class="term-foot"><span class="status-dot"></span> session persisted · approvals on · g4f fallback ready</div>
+        </div>
+      </div>
+      <div class="wrap hero-foot reveal">
+        <span class="mini-label">BUILT FOR</span>
+        <div class="chips">
+          <span>Independent developers</span><span>AI engineers</span><span>Embedded &amp; robotics workflows</span><span>Team leads</span><span>Power users who hate context switching</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEM -->
+    <section class="section problem">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">THE PROBLEM</span>
+          <h2>Another chat window isn't a workflow.</h2>
+          <p>Most AI tools ask you to copy code out of your editor, paste it into a browser, then paste the answer back. You lose context, you lose control, and you lose the thread.</p>
+        </div>
+        <div class="split">
+          <div class="card soft reveal">
+            <h3 class="muted-title">The usual loop</h3>
+            <ol class="pain">
+              <li>Copy the file into a chat window</li>
+              <li>Explain the project again, from scratch</li>
+              <li>Get an answer you can't quite apply</li>
+              <li>Repeat when the next error shows up</li>
+            </ol>
+          </div>
+          <div class="card accent reveal">
+            <h3 class="muted-title">With SwordCLI</h3>
+            <ol class="gain">
+              <li>Ask from inside the repo — context is already there</li>
+              <li>Switch models mid-session when one struggles</li>
+              <li>Inspect a real diff before any file is written</li>
+              <li>Approve, reject, or roll back — sessions persist</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" id="features">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">CAPABILITIES</span>
+          <h2>Everything you need. Nothing you don't.</h2>
+          <p>One CLI, assembled from the parts that actually matter for shipping code.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature reveal"><span class="ficon"><svg class="ico"><use href="#i-providers"/></svg></span><h3>Multi-provider routing</h3><p>OpenAI-compatible endpoints, local models like Ollama and LM Studio, plus a built-in free fallback so a session never dies because a provider did.</p></article>
+          <article class="feature reveal"><span class="ficon"><svg class="ico"><use href="#i-team"/></svg></span><h3>Multi-agent team mode</h3><p>Run <code>/team</code> to put specialised personas in a round-robin discussion — useful when an architecture decision needs more than one point of view.</p></article>
+          <article class="feature reveal"><span class="ficon"><svg class="ico"><use href="#i-plug"/></svg></span><h3>MCP, natively</h3><p>Discover, configure and invoke external Model Context Protocol servers straight from the CLI: <code>sword mcp add</code>, <code>list</code>, <code>test</code>.</p></article>
+          <article class="feature reveal"><span class="ficon"><svg class="ico"><use href="#i-brain"/></svg></span><h3>RAG + live web search</h3><p>Hybrid retrieval across BM25, TF-IDF and FTS5, with DuckDuckGo search for current docs — the answer arrives with the context it needs.</p></article>
+          <article class="feature reveal"><span class="ficon"><svg class="ico"><use href="#i-shield"/></svg></span><h3>Approval gates you can trust</h3><p>Path validation, session-scoped grants, unified diffs before writes, loop detection and declared degraded mode. You see what changes before it changes.</p></article>
+          <article class="feature reveal"><span class="ficon"><svg class="ico"><use href="#i-clock"/></svg></span><h3>Routines &amp; persistence</h3><p>Schedule recurring work with <code>/routine</code>, and keep durable local sessions with token budgets, history and tab-completed commands.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKFLOW / TABS -->
+    <section class="section alt" id="workflow">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">HOW IT FEELS</span>
+          <h2>Three ways to put it to work.</h2>
+          <p>Same session, same context. Pick the mode that fits the problem.</p>
+        </div>
+        <div class="tabs reveal">
+          <div class="tab-list" role="tablist" aria-label="Workflow examples">
+            <button role="tab" aria-selected="true" aria-controls="tab-ask" id="tabbtn-ask">Ask</button>
+            <button role="tab" aria-selected="false" aria-controls="tab-team" id="tabbtn-team">Team</button>
+            <button role="tab" aria-selected="false" aria-controls="tab-routine" id="tabbtn-routine">Automate</button>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="tab-ask" aria-labelledby="tabbtn-ask">
+            <div class="code"><span class="prompt">$</span> sword --prompt "refactor this to async/await" --cwd ./my-project
+<span class="dim">→ streams the answer, asks before writing, keeps a diff you can review</span></div>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="tab-team" aria-labelledby="tabbtn-team" hidden>
+            <div class="code"><span class="prompt">sword&gt;</span> /team
+<span class="dim">Sable Chen</span>  review the approach for race conditions
+<span class="dim">Turing Voss</span> check the invariants and edge cases
+<span class="dim">Dr. Ada Vance</span> verify the maths behind the budget
+<span class="dim">→ one decision, three specialists, one session</span></div>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="tab-routine" aria-labelledby="tabbtn-routine" hidden>
+            <div class="code"><span class="prompt">sword&gt;</span> /routine add nightly-tests
+<span class="dim">sword&gt;</span> /status
+<span class="dim">→ token budget, active MCP servers, workspace diff — all in view</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERSONAS -->
+    <section class="section" id="personas">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">THE CREW</span>
+          <h2>Ten characters. Real specialisms.</h2>
+          <p>Each persona is a stateful agent with its own tools, memory and point of view. Four of them are built for serious engineering work.</p>
+        </div>
+        <div class="persona-grid">
+          <article class="persona reveal featured"><div class="p-top"><span class="avatar">TV</span><span class="badge">27 tools</span></div><h3>Turing Voss</h3><p class="role">Logic puzzle master</p><p>Algorithms, benchmarks, complexity analysis and problem generation.</p></article>
+          <article class="persona reveal featured"><div class="p-top"><span class="avatar">SC</span><span class="badge">28 tools</span></div><h3>Sable Chen</h3><p class="role">Pragmatic engineer</p><p>Git history, diffs, log analysis, CI/CD generation and code review.</p></article>
+          <article class="persona reveal featured"><div class="p-top"><span class="avatar">DA</span><span class="badge">26 tools</span></div><h3>Dr. Ada Vance</h3><p class="role">Computational mathematician</p><p>Symbolic maths, LaTeX, proof verification and maths documents.</p></article>
+          <article class="persona reveal featured"><div class="p-top"><span class="avatar">KV</span><span class="badge">27 tools</span></div><h3>Kael Vector</h3><p class="role">ML engineer / architect</p><p>Training scripts, metrics, preprocessing, datasets and architecture comparisons.</p></article>
+        </div>
+        <p class="more-crew reveal">And the rest of the roster: <strong>Izuku Midoriya</strong>, <strong>Mahina Artemis</strong>, <strong>Muhan Haswaz</strong>, <strong>Plastos Jiade</strong>, <strong>Monk Maecenas</strong> and <strong>Prince Rishad</strong> — philosophy, strategy, markets, research, stories and culture.</p>
+      </div>
+    </section>
+
+    <!-- SCREENSHOTS -->
+    <section class="section alt">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">IN ACTION</span>
+          <h2>See the real thing.</h2>
+          <p>Terminal sessions, the companion web UI and the artifact panel — no mockups.</p>
+        </div>
+        <div class="gallery reveal">
+          <figure><img src="assets/1791196752.png" loading="lazy" alt="SwordCLI interactive terminal" /></figure>
+          <figure><img src="assets/1791196755.png" loading="lazy" alt="SwordCLI command output" /></figure>
+          <figure><img src="assets/1791196895.png" loading="lazy" alt="SwordCLI session view" /></figure>
+          <figure><img src="assets/1791196899.png" loading="lazy" alt="SwordCLI provider status" /></figure>
+          <figure><img src="assets/1791205804.png" loading="lazy" alt="SwordCLI web interface" /></figure>
+          <figure><img src="assets/1791205808.png" loading="lazy" alt="SwordCLI artifact panel" /></figure>
+        </div>
+        <div class="video-cta reveal">
+          <a class="btn btn-outline" href="assets/demo.mp4" target="_blank" rel="noopener"><svg class="ico"><use href="#i-play"/></svg> Watch the demo (2 MB)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARISON -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">WHY SWORDCLI</span>
+          <h2>Built for the terminal, not beside it.</h2>
+        </div>
+        <div class="table-wrap reveal">
+          <table>
+            <thead><tr><th></th><th>Browser chatbot</th><th class="hi">SwordCLI</th></tr></thead>
+            <tbody>
+              <tr><th>Where it runs</th><td>Another tab</td><td class="hi">Inside your repo</td></tr>
+              <tr><th>Project context</th><td>You paste it in</td><td class="hi">Already on disk, retrieved with RAG</td></tr>
+              <tr><th>Model choice</th><td>One provider</td><td class="hi">Any OpenAI-compatible endpoint + free fallback</td></tr>
+              <tr><th>Tools &amp; MCP</th><td>Limited plugins</td><td class="hi">Native MCP client, real tool execution</td></tr>
+              <tr><th>File changes</th><td>Copy and paste</td><td class="hi">Diff shown first, approval required</td></tr>
+              <tr><th>Multiple agents</th><td>Rarely</td><td class="hi"><code>/team</code> round-robin built in</td></tr>
+              <tr><th>Data &amp; sessions</th><td>In their cloud</td><td class="hi">Local, durable, yours</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section alt" id="pricing">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">PRICING</span>
+          <h2>Start free. Go deeper when you're ready.</h2>
+          <p>The core CLI is MIT licensed. Paid tiers are being shaped with early users — join the waitlist to help decide what they include.</p>
+        </div>
+        <div class="price-grid">
+          <article class="price reveal">
+            <span class="plan">Community</span><div class="amount">$0</div><p class="plan-desc">The full open-source CLI. Forever free.</p>
+            <ul><li><svg class="ico"><use href="#i-check"/></svg> All core features &amp; personas</li><li><svg class="ico"><use href="#i-check"/></svg> MCP, RAG, web search</li><li><svg class="ico"><use href="#i-check"/></svg> MIT licensed</li></ul>
+            <a class="btn btn-outline full" href="https://github.com/BayazidHabibSiddikee/Sword-CLI" target="_blank" rel="noopener">View on GitHub</a>
+          </article>
+          <article class="price popular reveal">
+            <span class="ribbon">EARLY ACCESS</span>
+            <span class="plan">Pro</span><div class="amount">TBA</div><p class="plan-desc">Installers, support and the companion stack — without the setup work.</p>
+            <ul><li><svg class="ico"><use href="#i-check"/></svg> One-click AppImage / .deb / .exe / .msi</li><li><svg class="ico"><use href="#i-check"/></svg> Signed releases &amp; auto-update</li><li><svg class="ico"><use href="#i-check"/></svg> Priority support and docs</li></ul>
+            <a class="btn btn-primary full" href="#waitlist">Join the waitlist</a>
+          </article>
+          <article class="price reveal">
+            <span class="plan">Team</span><div class="amount">Custom</div><p class="plan-desc">For teams that want shared configuration and governance.</p>
+            <ul><li><svg class="ico"><use href="#i-check"/></svg> Shared personas &amp; routines</li><li><svg class="ico"><use href="#i-check"/></svg> Central policy and audit trail</li><li><svg class="ico"><use href="#i-check"/></svg> Onboarding help</li></ul>
+            <a class="btn btn-outline full" href="#waitlist">Talk to us</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="wrap faq-wrap">
+        <div class="section-head reveal">
+          <span class="kicker">FAQ</span>
+          <h2>Good questions.</h2>
+        </div>
+        <div class="faq reveal">
+          <details><summary>Is SwordCLI really free?</summary><p>Yes. The CLI is MIT licensed and the source is public. The Pro and Team tiers are about convenience — packaged installers, signed updates, documentation and support — not locking core features away.</p></details>
+          <details><summary>Do I need my own API keys?</summary><p>You can use any OpenAI-compatible provider you configure, a local model such as Ollama or LM Studio, or the built-in free fallback provider. Keys stay on your machine.</p></details>
+          <details><summary>Does it work offline?</summary><p>Local models and the local RAG index work without a network connection. Live web search obviously needs internet, and remote providers need connectivity.</p></details>
+          <details><summary>Will it edit my files without asking?</summary><p>No. Mutating tools go through an approval gate with a unified diff. You can grant scoped approvals for a session, reject a change, or run fully non-interactively only when you have explicitly granted permission.</p></details>
+          <details><summary>What is the companion stack?</summary><p>An optional Express API, local SQLite storage and React web UI that you can self-host alongside the CLI via <code>./sword.mjs up</code>. It is not required to use the CLI.</p></details>
+          <details><summary>Which platforms will installers cover?</summary><p>Linux AppImage and .deb first, then Windows .exe and .msi. The CLI itself runs anywhere Node.js 22+ runs.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- WAITLIST -->
+    <section class="cta" id="waitlist">
+      <div class="glow glow-c"></div>
+      <div class="wrap cta-inner reveal">
+        <span class="kicker">EARLY ACCESS</span>
+        <h2>Be first in line.</h2>
+        <p>Get release news, installers as soon as they land, and a say in what Pro should include. No noise.</p>
+        <form id="waitlistForm" novalidate>
+          <label class="sr-only" for="email">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required />
+          <button class="btn btn-primary btn-lg" type="submit">Join the waitlist <svg class="ico"><use href="#i-arrow"/></svg></button>
+        </form>
+        <p class="form-note" id="formNote" role="status" aria-live="polite">We'll only email about SwordCLI releases.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap foot-grid">
+      <div><a class="brand" href="#top"><img src="favicon.svg" alt="" width="30" height="30" /><span>SwordCLI</span></a><p class="foot-copy">A local-first AI coding assistant for people who live in the terminal.</p></div>
+      <div><h4>Product</h4><a href="#features">Features</a><a href="#personas">Personas</a><a href="#pricing">Pricing</a></div>
+      <div><h4>Resources</h4><a href="https://github.com/BayazidHabibSiddikee/Sword-CLI" target="_blank" rel="noopener">Source</a><a href="https://github.com/BayazidHabibSiddikee/Sword-CLI/issues" target="_blank" rel="noopener">Issues</a><a href="assets/demo.mp4" target="_blank" rel="noopener">Demo</a></div>
+      <div><h4>Contact</h4><a href="#waitlist">Early access</a><a href="https://github.com/BayazidHabibSiddikee" target="_blank" rel="noopener">GitHub profile</a></div>
+    </div>
+    <div class="wrap foot-bottom"><span>© <span id="year"></span> SwordCLI. MIT licensed.</span><span>Built with care, shipped with tests.</span></div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

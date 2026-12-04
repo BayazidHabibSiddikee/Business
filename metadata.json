@@ -1,0 +1,7 @@
+{
+  "name": "SwordCLI",
+  "description": "Interactive terminal sword combat simulator, weapon arsenal, crafting forge, and global leaderboard.",
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

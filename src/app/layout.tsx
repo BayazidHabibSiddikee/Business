@@ -1,30 +1,42 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  Plus_Jakarta_Sans,
+  JetBrains_Mono,
+} from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-display",
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-body",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
+  themeColor: "#09090b",
   viewportFit: "cover",
 };
 
 export const metadata: Metadata = {
-  title: "SwordCLI",
+  title: "SwordCLI — Autonomous Terminal Coding Agent",
   description:
-    "Interactive terminal sword combat simulator, weapon arsenal, crafting forge, and global leaderboard.",
+    "Official site for SwordCLI — an autonomous terminal coding agent for whole-repo edits, sandboxed execution, and model-agnostic workflows.",
   openGraph: {
-    title: "SwordCLI",
+    title: "SwordCLI — Autonomous Terminal Coding Agent",
     description:
-      "Interactive terminal sword combat simulator, weapon arsenal, crafting forge, and global leaderboard.",
+      "Official site for SwordCLI — an autonomous terminal coding agent for whole-repo edits, sandboxed execution, and model-agnostic workflows.",
   },
 };
 
@@ -32,9 +44,9 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="dark scroll-smooth">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-neutral-950 text-neutral-100`}
+        className={`${bricolage.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} antialiased bg-[#09090b] text-zinc-100 selection:bg-amber-500/25 selection:text-amber-100`}
       >
         {children}
       </body>

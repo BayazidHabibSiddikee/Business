@@ -1,0 +1,178 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 1: Global Default-Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable Hardened Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isVerifiedUser() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == '2208053.mte.ruet@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // Validation Blueprint: ForumPost (synchronized with firebase-blueprint.json)
+    function isValidForumPostFields(data) {
+      return data.authorId is string && isValidId(data.authorId) &&
+        data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 60 &&
+        data.authorPhoto is string && data.authorPhoto.size() <= 512 &&
+        data.title is string && data.title.size() >= 3 && data.title.size() <= 140 &&
+        data.body is string && data.body.size() >= 5 && data.body.size() <= 4000 &&
+        data.category is string && data.category in ['General', 'Feature Request', 'Bug Report', 'Pull Request', 'Showcase'] &&
+        data.visibility is string && data.visibility == 'public' &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidForumPostCreate(data) {
+      return data.keys().hasAll([
+          'authorId', 'authorName', 'authorPhoto', 'title', 'body', 'category', 'visibility', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'authorId', 'authorName', 'authorPhoto', 'title', 'body', 'category', 'visibility', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidForumPostFields(data) &&
+        data.authorId == request.auth.uid &&
+        data.createdAt == request.time &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidForumPostUpdate(data) {
+      return data.keys().hasAll([
+          'authorId', 'authorName', 'authorPhoto', 'title', 'body', 'category', 'visibility', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'authorId', 'authorName', 'authorPhoto', 'title', 'body', 'category', 'visibility', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidForumPostFields(data) &&
+        data.updatedAt == request.time;
+    }
+
+    // Validation Blueprint: ForumComment (synchronized with firebase-blueprint.json)
+    function isValidForumCommentCreate(data, postId) {
+      return data.keys().hasAll([
+          'postId', 'authorId', 'authorName', 'authorPhoto', 'body', 'visibility', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'postId', 'authorId', 'authorName', 'authorPhoto', 'body', 'visibility', 'createdAt'
+        ]) &&
+        data.postId is string && isValidId(data.postId) && data.postId == postId &&
+        data.authorId is string && isValidId(data.authorId) && data.authorId == request.auth.uid &&
+        data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 60 &&
+        data.authorPhoto is string && data.authorPhoto.size() <= 512 &&
+        data.body is string && data.body.size() >= 1 && data.body.size() <= 2000 &&
+        data.visibility is string && data.visibility == 'public' &&
+        data.createdAt is timestamp && data.createdAt == request.time;
+    }
+
+    // Validation Blueprint: ForumUpvote (synchronized with firebase-blueprint.json)
+    function isValidForumUpvoteCreate(data, postId, userId) {
+      return data.keys().hasAll(['postId', 'userId', 'visibility', 'createdAt']) &&
+        data.keys().hasOnly(['postId', 'userId', 'visibility', 'createdAt']) &&
+        data.postId is string && isValidId(data.postId) && data.postId == postId &&
+        data.userId is string && isValidId(data.userId) && data.userId == userId && data.userId == request.auth.uid &&
+        data.visibility is string && data.visibility == 'public' &&
+        data.createdAt is timestamp && data.createdAt == request.time;
+    }
+
+    // Admin registry (read-own only, never writable by clients)
+    match /admins/{adminId} {
+      allow get: if isVerifiedUser() && isValidId(adminId) && adminId == request.auth.uid;
+      allow list, create, update, delete: if false;
+    }
+
+    // Public Community Forum Threads
+    match /forumPosts/{postId} {
+      allow get: if isValidId(postId) && existing().visibility == 'public';
+      allow list: if existing().visibility == 'public';
+
+      allow create: if isVerifiedUser() &&
+        isValidId(postId) &&
+        isValidForumPostCreate(incoming());
+
+      allow update: if isVerifiedUser() &&
+        isValidId(postId) &&
+        isValidForumPostUpdate(incoming()) &&
+        incoming().authorId == existing().authorId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().visibility == existing().visibility &&
+        (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'body', 'category', 'updatedAt'])) ||
+          (existing().authorId == request.auth.uid && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'body', 'category', 'updatedAt']))
+        );
+
+      allow delete: if isVerifiedUser() &&
+        isValidId(postId) &&
+        (existing().authorId == request.auth.uid || isAdmin());
+
+      // Comments Subcollection
+      match /comments/{commentId} {
+        allow get: if isValidId(postId) &&
+          isValidId(commentId) &&
+          existing().visibility == 'public' &&
+          get(/databases/$(database)/documents/forumPosts/$(postId)).data.visibility == 'public';
+
+        allow list: if existing().visibility == 'public';
+
+        allow create: if isVerifiedUser() &&
+          isValidId(postId) &&
+          isValidId(commentId) &&
+          isValidForumCommentCreate(incoming(), postId) &&
+          exists(/databases/$(database)/documents/forumPosts/$(postId)) &&
+          get(/databases/$(database)/documents/forumPosts/$(postId)).data.visibility == 'public';
+
+        allow update: if false;
+
+        allow delete: if isVerifiedUser() &&
+          isValidId(postId) &&
+          isValidId(commentId) &&
+          (existing().authorId == request.auth.uid || isAdmin());
+      }
+
+      // Per-User Upvotes Subcollection
+      match /upvotes/{userId} {
+        allow get: if isValidId(postId) &&
+          isValidId(userId) &&
+          existing().visibility == 'public';
+
+        allow list: if existing().visibility == 'public';
+
+        allow create: if isVerifiedUser() &&
+          isValidId(postId) &&
+          isValidId(userId) &&
+          userId == request.auth.uid &&
+          isValidForumUpvoteCreate(incoming(), postId, userId) &&
+          exists(/databases/$(database)/documents/forumPosts/$(postId)) &&
+          get(/databases/$(database)/documents/forumPosts/$(postId)).data.visibility == 'public';
+
+        allow update: if false;
+
+        allow delete: if isVerifiedUser() &&
+          isValidId(postId) &&
+          isValidId(userId) &&
+          userId == request.auth.uid &&
+          existing().userId == request.auth.uid;
+      }
+    }
+  }
+}

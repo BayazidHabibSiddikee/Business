@@ -1,6 +1,6 @@
 {
   "name": "SwordCLI",
-  "description": "Interactive terminal sword combat simulator, weapon arsenal, crafting forge, and global leaderboard.",
+  "description": "Official site for SwordCLI — an autonomous terminal coding agent for whole-repo edits, sandboxed execution, and model-agnostic workflows.",
   "capabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
   ]

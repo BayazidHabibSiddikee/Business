@@ -1,0 +1,181 @@
+{
+  "entities": {
+    "ForumPost": {
+      "title": "ForumPost",
+      "description": "A public community discussion thread on the SwordCLI forum.",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "description": "UID of the authenticated user who created the thread.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Public display name of the thread author (no PII).",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "authorPhoto": {
+          "type": "string",
+          "description": "Optional public avatar URL of the thread author.",
+          "maxLength": 512
+        },
+        "title": {
+          "type": "string",
+          "description": "Concise title of the forum discussion thread.",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "body": {
+          "type": "string",
+          "description": "Main body text of the forum thread.",
+          "minLength": 5,
+          "maxLength": 4000
+        },
+        "category": {
+          "type": "string",
+          "description": "Discussion topic category.",
+          "enum": [
+            "General",
+            "Feature Request",
+            "Bug Report",
+            "Pull Request",
+            "Showcase"
+          ]
+        },
+        "visibility": {
+          "type": "string",
+          "description": "Explicit visibility flag for query-enforced public listing.",
+          "enum": ["public"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the post was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the post was last updated."
+        }
+      },
+      "required": [
+        "authorId",
+        "authorName",
+        "authorPhoto",
+        "title",
+        "body",
+        "category",
+        "visibility",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ForumComment": {
+      "title": "ForumComment",
+      "description": "A public reply posted under a SwordCLI forum thread.",
+      "type": "object",
+      "properties": {
+        "postId": {
+          "type": "string",
+          "description": "Document ID of the parent ForumPost.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "description": "UID of the authenticated user who wrote the comment.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Public display name of the commenter (no PII).",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "authorPhoto": {
+          "type": "string",
+          "description": "Optional public avatar URL of the commenter.",
+          "maxLength": 512
+        },
+        "body": {
+          "type": "string",
+          "description": "Comment message body.",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "visibility": {
+          "type": "string",
+          "description": "Explicit visibility flag for query-enforced public listing.",
+          "enum": ["public"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the comment was created."
+        }
+      },
+      "required": [
+        "postId",
+        "authorId",
+        "authorName",
+        "authorPhoto",
+        "body",
+        "visibility",
+        "createdAt"
+      ]
+    },
+    "ForumUpvote": {
+      "title": "ForumUpvote",
+      "description": "A single user upvote record for a ForumPost (keyed by userId).",
+      "type": "object",
+      "properties": {
+        "postId": {
+          "type": "string",
+          "description": "Document ID of the upvoted ForumPost.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "description": "UID of the authenticated user who upvoted.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "visibility": {
+          "type": "string",
+          "description": "Explicit visibility flag for query-enforced public counting.",
+          "enum": ["public"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the upvote was created."
+        }
+      },
+      "required": ["postId", "userId", "visibility", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/forumPosts/{postId}": {
+      "schema": { "$ref": "#/entities/ForumPost" },
+      "description": "Public SwordCLI community forum threads."
+    },
+    "/forumPosts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/ForumComment" },
+      "description": "Public comments belonging to a SwordCLI forum thread."
+    },
+    "/forumPosts/{postId}/upvotes/{userId}": {
+      "schema": { "$ref": "#/entities/ForumUpvote" },
+      "description": "Per-user upvote records for a SwordCLI forum thread."
+    }
+  }
+}

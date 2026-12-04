@@ -1,327 +1,324 @@
 "use client";
 
 import React, { useState } from "react";
+import { ArrowDown, ArrowUpRight, Check, Copy, GitPullRequest, Send } from "lucide-react";
 import { Navbar } from "@/components/swordcli/Navbar";
-import { TerminalEmulator } from "@/components/swordcli/TerminalEmulator";
-import { SwordArsenal } from "@/components/swordcli/SwordArsenal";
-import { Leaderboard } from "@/components/swordcli/Leaderboard";
-import type { PlayerStats, SwordItem } from "@/components/swordcli/types";
-import {
-  Terminal,
-  Swords,
-  Shield,
-  Trophy,
-  ArrowRight,
-  Flame,
-  Check,
-} from "lucide-react";
+import { AgentPlayground } from "@/components/swordcli/AgentPlayground";
+import { CapabilitiesSection } from "@/components/swordcli/CapabilitiesSection";
+import { CommandReference } from "@/components/swordcli/CommandReference";
+import { ComparisonSection } from "@/components/swordcli/ComparisonSection";
+import { InstallSection } from "@/components/swordcli/InstallSection";
+import { CommunityForum } from "@/components/swordcli/CommunityForum";
+import { COMMUNITY_LINKS, INSTALL_METHODS } from "@/components/swordcli/data";
 
-const INITIAL_SWORDS: SwordItem[] = [
-  {
-    id: "rust_blade",
-    name: "Rusted Iron Dagger",
-    rarity: "common",
-    attack: 12,
-    durability: 50,
-    maxDurability: 50,
-    price: 30,
-    description: "A weathered starter blade found in the mud.",
-    owned: true,
-    quantity: 1,
-    upgradeLevel: 1,
-  },
-  {
-    id: "chipped_shortblade",
-    name: "Chipped Iron Shortsword",
-    rarity: "common",
-    attack: 14,
-    durability: 55,
-    maxDurability: 55,
-    price: 35,
-    description: "A battered foot-soldier blade, ideal for forging steel.",
-    owned: true,
-    quantity: 1,
-    upgradeLevel: 1,
-  },
-  {
-    id: "scavenger_dirk",
-    name: "Scavenger's Dirk",
-    rarity: "common",
-    attack: 15,
-    durability: 60,
-    maxDurability: 60,
-    price: 40,
-    description: "A lightweight scrap-metal dirk prized by terminal raiders.",
-    owned: true,
-    quantity: 1,
-    upgradeLevel: 1,
-  },
-  {
-    id: "militia_sabre",
-    name: "Iron Militia Sabre",
-    rarity: "common",
-    attack: 16,
-    durability: 65,
-    maxDurability: 65,
-    price: 45,
-    description: "Mass-produced common iron blade great for smelting at the anvil.",
-    owned: false,
-    quantity: 0,
-    upgradeLevel: 1,
-  },
-  {
-    id: "steel_broad",
-    name: "Vanguard Steel Broadsword",
-    rarity: "rare",
-    attack: 28,
-    durability: 100,
-    maxDurability: 100,
-    price: 150,
-    description: "Standard issue blade for elite realm guards.",
-    owned: false,
-    quantity: 0,
-    upgradeLevel: 1,
-  },
-  {
-    id: "katana_shadow",
-    name: "Muramasa Shadow Katana",
-    rarity: "epic",
-    attack: 55,
-    durability: 150,
-    maxDurability: 150,
-    price: 450,
-    description: "Folds forged 1,000 times in demonic flames.",
-    owned: false,
-    quantity: 0,
-    upgradeLevel: 1,
-  },
-  {
-    id: "dragon_slayer",
-    name: "Sunfire Dragon Slayer",
-    rarity: "legendary",
-    attack: 95,
-    durability: 250,
-    maxDurability: 250,
-    price: 1200,
-    description: "Carved from the spine of an ancient celestial wyrm.",
-    owned: false,
-    quantity: 0,
-    upgradeLevel: 1,
-  },
-  {
-    id: "excalibur_cli",
-    name: "Excalibur.sh",
-    rarity: "mythic",
-    attack: 150,
-    durability: 500,
-    maxDurability: 500,
-    price: 5000,
-    description: "The legendary terminal blade capable of splitting commits.",
-    owned: false,
-    quantity: 0,
-    upgradeLevel: 1,
-  },
-];
+export default function HomePage() {
+  const [heroPkgId, setHeroPkgId] = useState(INSTALL_METHODS[0].id);
+  const [copiedHero, setCopiedHero] = useState(false);
+  const [externalCommand, setExternalCommand] = useState<{
+    text: string;
+    nonce: number;
+  } | null>(null);
 
-export default function SwordCliHomePage() {
-  const [activeTab, setActiveTab] = useState<string>("home");
-  const [copiedInstall, setCopiedInstall] = useState(false);
-  const [swordsState, setSwordsState] = useState<SwordItem[]>(INITIAL_SWORDS);
-  const [playerStats, setPlayerStats] = useState<PlayerStats>({
-    name: "Developer",
-    level: 1,
-    xp: 0,
-    maxXp: 100,
-    hp: 100,
-    maxHp: 100,
-    attack: 27,
-    defense: 10,
-    gold: 200,
-    wins: 0,
-    losses: 0,
-    equippedSword: "Rusted Iron Dagger",
-  });
+  const heroMethod =
+    INSTALL_METHODS.find((m) => m.id === heroPkgId) ?? INSTALL_METHODS[0];
+  const heroPrompt = heroMethod.id === "windows" ? "PS>" : "$";
 
-  function copyInstallCmd(e: React.MouseEvent<HTMLAnchorElement>) {
-    e.preventDefault();
-    navigator.clipboard?.writeText("npm i -g swordcli");
-    setCopiedInstall(true);
-    setTimeout(() => setCopiedInstall(false), 2000);
-  }
+  const handleCopyHero = async () => {
+    try {
+      await navigator.clipboard.writeText(heroMethod.command);
+    } catch {
+      // Fallback for clipboard-restricted preview frames
+    }
+    setCopiedHero(true);
+    window.setTimeout(() => setCopiedHero(false), 1800);
+  };
+
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  const handleRunInPlayground = (prompt: string) => {
+    setExternalCommand({ text: prompt, nonce: Date.now() });
+    scrollToSection("playground");
+  };
 
   return (
-    <div className="min-h-screen bg-neutral-950 text-neutral-100 font-sans selection:bg-amber-500 selection:text-neutral-950">
-      <Navbar activeTab={activeTab} setActiveTab={setActiveTab} />
+    <div className="min-h-screen bg-[#09090b] text-zinc-100">
+      <Navbar onInstallClick={() => scrollToSection("install")} />
 
-      {activeTab === "home" && (
-        <main>
-          {/* Hero Section */}
-          <section className="relative overflow-hidden py-20 lg:py-32">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(245,158,11,0.08)_0,transparent_70%)]" />
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
-              <div className="mx-auto max-w-3xl text-center">
-                <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1.5 text-xs font-mono font-bold text-amber-400 mb-8 shadow-inner">
-                  <Flame className="h-4 w-4" />
-                  <span>THE ULTIMATE TERMINAL COMBAT & CLI ENGINE</span>
+      <main>
+        {/* Hero Section */}
+        <section className="mx-auto max-w-6xl px-6 pt-16 pb-14 lg:pt-24 lg:pb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+            <div className="lg:col-span-7 flex flex-col justify-center space-y-6">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-zinc-400">
+                <span>Autonomous Terminal Coding Agent</span>
+                <span aria-hidden="true">·</span>
+                <span>MIT Open Source</span>
+                <span aria-hidden="true">·</span>
+                <span>macOS, Windows &amp; Linux</span>
+              </div>
+
+              <h1 className="text-[clamp(2.25rem,4.4vw,3.75rem)] font-bold leading-[1.08] tracking-tight text-zinc-50 max-w-2xl">
+                Ship whole-repo changes directly from your terminal.
+              </h1>
+
+              <p className="text-base sm:text-lg leading-relaxed text-zinc-400 max-w-xl">
+                SwordCLI is an autonomous command-line coding agent built in the
+                lineage of Claude Code, Antigravity, and Codex CLI. It maps your
+                repository, plans multi-file patches, runs tests in an isolated
+                sandbox, and works with any frontier or local model.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-5 pt-2">
+                <button
+                  type="button"
+                  onClick={() => scrollToSection("playground")}
+                  className="inline-flex min-h-11 items-center gap-2 px-5 py-2.5 text-sm font-semibold text-zinc-950 bg-amber-400 hover:bg-amber-300 active:scale-[0.98] rounded-md transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090b]"
+                >
+                  Open Live Playground
+                  <ArrowDown className="h-4 w-4" aria-hidden="true" />
+                </button>
+
+                <a
+                  href={COMMUNITY_LINKS.telegramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-300 hover:text-zinc-100 underline underline-offset-4 decoration-zinc-700 hover:decoration-zinc-400 transition-colors whitespace-nowrap shrink-0"
+                >
+                  <Send className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
+                  Daily Status on Telegram
+                </a>
+              </div>
+            </div>
+
+            {/* Right Column: OS-Aware Quick Install Card (macOS, Windows, Linux, npm) */}
+            <div className="lg:col-span-5 flex flex-col justify-between rounded-xl border border-zinc-800/80 bg-[#111114] p-6 space-y-6">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between gap-2 border-b border-zinc-800/80 pb-3">
+                  <span className="text-xs font-medium text-zinc-400">
+                    Quick Install
+                  </span>
+                  <div className="flex items-center gap-1">
+                    {INSTALL_METHODS.map((method) => (
+                      <button
+                        key={method.id}
+                        type="button"
+                        onClick={() => setHeroPkgId(method.id)}
+                        className={`px-2.5 py-1 text-xs font-mono rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                          heroPkgId === method.id
+                            ? "bg-zinc-800 text-zinc-100"
+                            : "text-zinc-500 hover:text-zinc-300"
+                        }`}
+                      >
+                        {method.label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
 
-                <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white">
-                  Master the Blade in Your{" "}
-                  <span className="bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">
-                    Terminal
-                  </span>
-                </h1>
-
-                <p className="mt-6 text-lg sm:text-xl text-neutral-400 leading-relaxed">
-                  SwordCLI is an open-source command line sword combat simulator,
-                  training arena, and RPG engine built for developers and
-                  terminal warriors.
-                </p>
-
-                <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+                <div className="flex items-center justify-between gap-3 rounded-lg border border-zinc-800 bg-[#09090b] px-4 py-3.5">
+                  <code className="font-mono text-xs sm:text-sm text-zinc-100 overflow-x-auto whitespace-nowrap">
+                    <span className="text-amber-400 select-none mr-2">
+                      {heroPrompt}
+                    </span>
+                    {heroMethod.command}
+                  </code>
                   <button
                     type="button"
-                    onClick={() => setActiveTab("terminal")}
-                    className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 px-8 py-4 text-base font-bold text-neutral-950 shadow-xl shadow-amber-500/20 hover:opacity-90 transition-opacity cursor-pointer"
+                    onClick={handleCopyHero}
+                    aria-label="Copy install command"
+                    className="inline-flex min-h-8 items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-zinc-300 hover:text-zinc-100 bg-zinc-900 border border-zinc-800 rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
-                    <Terminal className="h-5 w-5" />
-                    <span>Launch Web CLI</span>
-                    <ArrowRight className="h-5 w-5" />
-                  </button>
-
-                  <a
-                    href="#install"
-                    onClick={copyInstallCmd}
-                    className="inline-flex items-center gap-2 rounded-2xl border border-neutral-800 bg-neutral-900 px-8 py-4 text-base font-mono font-medium text-neutral-300 hover:bg-neutral-800 hover:text-white transition-colors"
-                  >
-                    {copiedInstall ? (
+                    {copiedHero ? (
                       <>
-                        <Check className="h-4 w-4 text-emerald-400" />
-                        <span className="text-emerald-400">Copied!</span>
+                        <Check
+                          className="h-3.5 w-3.5 text-emerald-400"
+                          aria-hidden="true"
+                        />
+                        <span className="text-emerald-400">Copied</span>
                       </>
                     ) : (
-                      <code>npm i -g swordcli</code>
+                      <>
+                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Copy</span>
+                      </>
                     )}
-                  </a>
+                  </button>
                 </div>
-              </div>
 
-              {/* Terminal Preview Card */}
-              <div className="mt-16 mx-auto max-w-4xl rounded-3xl border border-neutral-800 bg-neutral-900/80 p-4 shadow-2xl backdrop-blur-md">
-                <div className="flex items-center justify-between border-b border-neutral-800 pb-3 mb-4 px-2">
-                  <div className="flex items-center gap-2">
-                    <div className="h-3 w-3 rounded-full bg-red-500" />
-                    <div className="h-3 w-3 rounded-full bg-amber-500" />
-                    <div className="h-3 w-3 rounded-full bg-green-500" />
-                    <span className="text-xs text-neutral-500 font-mono ml-2">
-                      bash — swordcli duel dragon
-                    </span>
-                  </div>
-                  <span className="text-xs font-mono text-amber-400">
-                    ACTIVE SESSION
-                  </span>
-                </div>
-                <div className="font-mono text-sm text-neutral-300 space-y-2 p-2 bg-neutral-950 rounded-2xl">
-                  <p className="text-amber-400">
-                    $ swordcli duel dragon --weapon=excalibur
-                  </p>
-                  <p className="text-neutral-500">
-                    [System] Initializing combat matrix against Infernal Elder
-                    Dragon...
-                  </p>
-                  <p className="text-emerald-400">
-                    ⚡ Critical Strike! You cleaved the dragon&apos;s scale for
-                    145 damage!
-                  </p>
-                  <p className="text-emerald-400 font-bold">
-                    🏆 VICTORY! +600 Gold | +500 XP | Legendary item unlocked.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Features Grid */}
-          <section className="border-t border-neutral-900 py-24 bg-neutral-900/30">
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-              <div className="text-center max-w-2xl mx-auto mb-16">
-                <h2 className="text-3xl font-bold text-white">
-                  Engineered for CLI Enthusiasts
-                </h2>
-                <p className="mt-3 text-neutral-400">
-                  Everything you need for epic terminal battles and sword
-                  progression.
+                <p className="text-xs text-zinc-500 leading-relaxed">
+                  {heroMethod.shellLabel} · {heroMethod.note}
                 </p>
               </div>
 
-              <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                <div className="rounded-3xl border border-neutral-800 bg-neutral-900/50 p-8">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-500 mb-6">
-                    <Swords className="h-6 w-6" />
-                  </div>
-                  <h3 className="text-xl font-bold text-white">
-                    Turn-Based Duels
-                  </h3>
-                  <p className="mt-2 text-neutral-400 text-sm leading-relaxed">
-                    Fight goblins, knights, and legendary dragons with dynamic
-                    combat mechanics right from your shell.
+              <div className="border-t border-zinc-800/80 pt-4 space-y-2 font-mono text-xs">
+                <p className="text-zinc-500">First session in any repo:</p>
+                <div className="text-zinc-300 space-y-1">
+                  <p>
+                    <span className="text-zinc-500 select-none mr-2">
+                      {heroPrompt}
+                    </span>
+                    sword &quot;migrate auth cookies to SameSite=Lax and run tests&quot;
                   </p>
-                </div>
-
-                <div className="rounded-3xl border border-neutral-800 bg-neutral-900/50 p-8">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-500 mb-6">
-                    <Shield className="h-6 w-6" />
-                  </div>
-                  <h3 className="text-xl font-bold text-white">
-                    Legendary Arsenal & Forge
-                  </h3>
-                  <p className="mt-2 text-neutral-400 text-sm leading-relaxed">
-                    Collect common blades, craft 3 common swords into rare
-                    weapons, upgrade damage, and wield mythic artifacts.
-                  </p>
-                </div>
-
-                <div className="rounded-3xl border border-neutral-800 bg-neutral-900/50 p-8">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-500 mb-6">
-                    <Trophy className="h-6 w-6" />
-                  </div>
-                  <h3 className="text-xl font-bold text-white">
-                    Global Leaderboard
-                  </h3>
-                  <p className="mt-2 text-neutral-400 text-sm leading-relaxed">
-                    Climb the global ranks, compete in matchmaking arena queues,
-                    and prove your swordsmanship.
+                  <p className="text-emerald-400/90">
+                    ✓ 3 files patched · 18/18 tests passed · checkpoint #a41f saved
                   </p>
                 </div>
               </div>
             </div>
-          </section>
-        </main>
-      )}
+          </div>
 
-      {activeTab === "terminal" && (
-        <TerminalEmulator
-          swordsState={swordsState}
-          setSwordsState={setSwordsState}
-          playerStats={playerStats}
-          setPlayerStats={setPlayerStats}
-        />
-      )}
+          {/* Full-width 4-Column Engineering Proof Strip */}
+          <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-6 border-y border-zinc-800/80 py-6">
+            <div>
+              <p className="font-mono text-xl font-semibold text-zinc-100 tabular-nums">
+                macOS &amp; Win
+              </p>
+              <p className="text-xs text-zinc-400 mt-1">
+                Native Homebrew, PowerShell, WinGet, and Linux builds
+              </p>
+            </div>
+            <div>
+              <p className="font-mono text-xl font-semibold text-zinc-100 tabular-nums">
+                4+ Providers
+              </p>
+              <p className="text-xs text-zinc-400 mt-1">
+                Claude, Gemini, GPT-5 Codex, and local Ollama
+              </p>
+            </div>
+            <div>
+              <p className="font-mono text-xl font-semibold text-zinc-100 tabular-nums">
+                Per-Turn /undo
+              </p>
+              <p className="text-xs text-zinc-400 mt-1">
+                Atomic edit checkpoints separate from your Git index
+              </p>
+            </div>
+            <div>
+              <p className="font-mono text-xl font-semibold text-zinc-100 tabular-nums">
+                Native MCP
+              </p>
+              <p className="text-xs text-zinc-400 mt-1">
+                Postgres, GitHub, Linear, Sentry, and custom tools
+              </p>
+            </div>
+          </div>
+        </section>
 
-      {activeTab === "arsenal" && (
-        <SwordArsenal
-          swords={swordsState}
-          playerStats={playerStats}
-          setPlayerStats={setPlayerStats}
-          setSwords={setSwordsState}
-        />
-      )}
+        {/* Interactive Agent Playground */}
+        <AgentPlayground externalCommand={externalCommand} />
 
-      {activeTab === "leaderboard" && <Leaderboard />}
+        {/* Architecture & Capabilities */}
+        <CapabilitiesSection />
 
-      {/* Footer */}
-      <footer className="border-t border-neutral-900 py-12 text-center text-sm text-neutral-500">
-        <p>SwordCLI v2.4.0 • Built for terminal warriors and developers.</p>
+        {/* Interactive CLI & Slash Command Reference */}
+        <CommandReference onRunInPlayground={handleRunInPlayground} />
+
+        {/* Transparent Comparison Matrix */}
+        <ComparisonSection />
+
+        {/* OS Installation (macOS / Windows / Linux) & Telegram Daily Status */}
+        <InstallSection />
+
+        {/* Live Persistent Community Forum */}
+        <CommunityForum />
+
+        {/* Open Source & Pull Requests — Built Yourself Callout */}
+        <section
+          id="contribute"
+          className="mx-auto max-w-6xl px-6 py-20 border-t border-zinc-800/70"
+        >
+          <div className="rounded-xl border border-zinc-800 bg-[#111114] p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+            <div className="max-w-2xl space-y-3">
+              <p className="text-xs font-mono text-amber-400">
+                Open Source · Pull Requests Welcome
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-100">
+                Want a feature or fix? Build it yourself and send a PR.
+              </h2>
+              <p className="text-sm sm:text-base leading-relaxed text-zinc-400">
+                SwordCLI is built in the open without VC funding or a paid
+                company behind it. The builder is tired of building everything
+                alone without money—so if SwordCLI is missing a provider, a
+                Windows edge-case fix, or a command you need, fork the
+                repository and open a pull request on GitHub.
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+              <a
+                href={COMMUNITY_LINKS.githubPrUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-zinc-950 bg-amber-400 hover:bg-amber-300 rounded-md transition-colors whitespace-nowrap shrink-0"
+              >
+                <GitPullRequest className="h-4 w-4" aria-hidden="true" />
+                Open a Pull Request on GitHub
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+
+              <a
+                href={COMMUNITY_LINKS.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium text-zinc-200 hover:text-zinc-100 border border-zinc-800 hover:border-zinc-700 bg-[#09090b] rounded-md transition-colors whitespace-nowrap shrink-0"
+              >
+                View Repository on GitHub
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* Quiet Footer */}
+      <footer className="border-t border-zinc-800/80 bg-[#09090b]">
+        <div className="mx-auto max-w-6xl px-6 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div className="space-y-1">
+            <span className="font-display text-base font-bold text-zinc-100">
+              SwordCLI
+            </span>
+            <p className="text-xs text-zinc-500">
+              MIT License · Open-source coding agent built for terminal-native
+              engineers
+            </p>
+          </div>
+
+          <nav
+            aria-label="Footer navigation"
+            className="flex flex-wrap items-center gap-6 text-xs text-zinc-400"
+          >
+            <a href="#playground" className="hover:text-zinc-100 transition-colors">
+              Playground
+            </a>
+            <a href="#install" className="hover:text-zinc-100 transition-colors">
+              Install
+            </a>
+            <a href="#community" className="hover:text-zinc-100 transition-colors">
+              Community
+            </a>
+            <a
+              href={COMMUNITY_LINKS.telegramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-zinc-100 transition-colors"
+            >
+              Telegram Status
+            </a>
+            <a
+              href={COMMUNITY_LINKS.githubPrUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-amber-300 transition-colors font-medium text-zinc-200"
+            >
+              GitHub Pull Requests
+            </a>
+          </nav>
+        </div>
       </footer>
     </div>
   );

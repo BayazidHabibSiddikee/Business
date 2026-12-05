@@ -63,24 +63,27 @@ function playTerminal() {
   window.setTimeout(tick, 500);
 }
 
-/* ---------- Tabs ---------- */
+/* ---------- Tabs (scoped per tablist) ---------- */
 function initTabs() {
-  const tabs = [...document.querySelectorAll('[role="tab"]')];
-  if (!tabs.length) return;
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      tabs.forEach((t) => {
-        const active = t === tab;
-        t.setAttribute("aria-selected", String(active));
-        document.getElementById(t.getAttribute("aria-controls")).hidden = !active;
+  document.querySelectorAll('[role="tablist"]').forEach((tablist) => {
+    const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+    if (!tabs.length) return;
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.setAttribute("aria-selected", String(active));
+          const panel = document.getElementById(t.getAttribute("aria-controls"));
+          if (panel) panel.hidden = !active;
+        });
       });
-    });
-    tab.addEventListener("keydown", (e) => {
-      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-      e.preventDefault();
-      const next = tabs[(tabs.indexOf(tab) + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
-      next.focus();
-      next.click();
+      tab.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        e.preventDefault();
+        const next = tabs[(tabs.indexOf(tab) + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+        next.focus();
+        next.click();
+      });
     });
   });
 }
@@ -173,10 +176,49 @@ function initWaitlist() {
   });
 }
 
+/* ---------- Copy Buttons ---------- */
+function initCopyButtons() {
+  document.querySelectorAll(".copy-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const text = btn.getAttribute("data-copy") || "";
+      const label = btn.querySelector("span");
+      try {
+        await navigator.clipboard.writeText(text);
+        if (label) label.textContent = "Copied!";
+        window.setTimeout(() => { if (label) label.textContent = "Copy"; }, 1800);
+      } catch {
+        if (label) label.textContent = "Failed";
+      }
+    });
+  });
+}
+
+/* ---------- Lightbox ---------- */
+function initLightbox() {
+  const lb = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lightboxImg");
+  const lbClose = document.getElementById("lightboxClose");
+  if (!lb || !lbImg || !lbClose) return;
+
+  document.querySelectorAll(".gallery img").forEach((img) => {
+    img.addEventListener("click", () => {
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lb.hidden = false;
+    });
+  });
+  const close = () => { lb.hidden = true; lbImg.src = ""; };
+  lbClose.addEventListener("click", close);
+  lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !lb.hidden) close(); });
+}
+
 /* ---------- Boot ---------- */
 document.getElementById("year").textContent = String(new Date().getFullYear());
 playTerminal();
 initTabs();
+initCopyButtons();
+initLightbox();
 initNav();
 initReveal();
 initWaitlist();

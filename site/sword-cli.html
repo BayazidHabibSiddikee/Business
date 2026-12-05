@@ -68,7 +68,7 @@
           <div class="hero-meta">
             <span><svg class="ico"><use href="#i-check"/></svg> Node.js 22+</span>
             <span><svg class="ico"><use href="#i-check"/></svg> Linux installer</span>
-            <span><svg class="ico"><use href="#i-check"/></svg> 390+ automated tests</span>
+            <span><svg class="ico"><use href="#i-check"/></svg> Automated test suite</span>
           </div>
         </div>
 
@@ -76,7 +76,7 @@
           <div class="term-bar">
             <span class="dots"><i></i><i></i><i></i></span>
             <span class="term-title">~/projects/atlas — sword tui</span>
-            <span class="term-badge">LIVE</span>
+            <span class="term-badge">DEMO</span>
           </div>
           <div class="term-body" id="termBody" aria-label="SwordCLI terminal demo"></div>
           <div class="term-foot"><span class="status-dot"></span> session persisted · dual-MCP ready · g4f fallback active</div>
@@ -338,7 +338,7 @@
           <details><summary>Does it work offline?</summary><p>Local models and the local hybrid RAG index (BM25 + FTS5 + TF-IDF) work without a network connection. Live web search and remote providers require connectivity.</p></details>
           <details><summary>Will it edit my files without asking?</summary><p>No. Mutating tools go through an approval gate with a unified diff. You can grant scoped approvals for a session or reject any change.</p></details>
           <details><summary>What is the companion Web UI?</summary><p>Run <code>./sword.mjs up</code> to launch the Express API, local SQLite storage, and React Web UI at <code>http://127.0.0.1:3553</code> with pages for <code>/keys</code>, <code>/agent</code>, <code>/connections</code> (MCP connectors), and <code>/knowledge</code>.</p></details>
-          <details><summary>Which platforms are supported?</summary><p>Linux has passed full-stack smoke tests and regression suites; Windows PowerShell installer &amp; dependency checks are in testing; macOS support is experimental. Node.js 22+ is required.</p></details>
+          <details><summary>Which platforms are supported?</summary><p>The current public preview supports Linux only and requires Node.js 22+. Windows and macOS support are planned for a later release.</p></details>
         </div>
       </div>
     </section>
@@ -367,7 +367,7 @@
       <div><h4>Resources</h4><a href="https://github.com/BayazidHabibSiddikee/Sword-CLI" target="_blank" rel="noopener">Source</a><a href="https://github.com/BayazidHabibSiddikee/Sword-CLI/issues" target="_blank" rel="noopener">Issues</a><a href="donate.html">Support the project</a></div>
       <div><h4>Contact</h4><a href="#waitlist">Early access</a><a href="donate.html">Donate</a><a href="https://github.com/BayazidHabibSiddikee" target="_blank" rel="noopener">GitHub profile</a></div>
     </div>
-    <div class="wrap foot-bottom"><span>© <span id="year"></span> SwordCLI. MIT licensed.</span><span>Built with care, shipped with 390+ tests.</span></div>
+    <div class="wrap foot-bottom"><span>© <span id="year"></span> SwordCLI. MIT licensed.</span><span>Built with care. Linux preview release.</span></div>
   </footer>
 
   <!-- Lightbox modal for screenshots -->

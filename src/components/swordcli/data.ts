@@ -9,47 +9,20 @@ import type {
 export const COMMUNITY_LINKS = {
   telegramUrl: "https://t.me/swordcli",
   telegramHandle: "@swordcli",
-  githubUrl: "https://github.com/BayazidHabibSiddikee/swordcli",
-  githubPrUrl: "https://github.com/BayazidHabibSiddikee/swordcli/pulls",
-  githubIssuesUrl: "https://github.com/BayazidHabibSiddikee/swordcli/issues",
+  githubUrl: "https://github.com/BayazidHabibSiddikee/Sword-CLI",
+  githubPrUrl: "https://github.com/BayazidHabibSiddikee/Sword-CLI/pulls",
+  githubIssuesUrl: "https://github.com/BayazidHabibSiddikee/Sword-CLI/issues",
 } as const;
 
 export const INSTALL_METHODS: InstallMethod[] = [
   {
-    id: "macos",
-    label: "macOS",
-    shellLabel: "Homebrew (Apple Silicon & Intel)",
-    command: "brew install swordcli/tap/sword",
-    altLabel: "Shell script",
-    altCommand: "curl -fsSL https://swordcli.dev/install.sh | sh",
-    note: "Native universal binary for macOS 13+ with ripgrep and tree-sitter bundled.",
-  },
-  {
-    id: "windows",
-    label: "Windows",
-    shellLabel: "PowerShell (Windows 10 / 11)",
-    command: "irm https://swordcli.dev/install.ps1 | iex",
-    altLabel: "WinGet",
-    altCommand: "winget install SwordCLI.Agent",
-    note: "Native Windows binary with PowerShell, Command Prompt, and WSL2 support.",
-  },
-  {
     id: "linux",
     label: "Linux",
-    shellLabel: "Shell script (x86_64 & arm64)",
-    command: "curl -fsSL https://swordcli.dev/install.sh | sh",
-    altLabel: "Cargo",
-    altCommand: "cargo install swordcli-agent",
-    note: "Static binary verified by SHA-256 with Bubblewrap sandbox support.",
-  },
-  {
-    id: "npm",
-    label: "npm",
-    shellLabel: "Cross-platform (Node.js 20+)",
-    command: "npm install -g @swordcli/agent",
-    altLabel: "Bun",
-    altCommand: "bun add -g @swordcli/agent",
-    note: "Works anywhere Node.js 20+ or Bun is installed on macOS, Windows, or Linux.",
+    shellLabel: "Linux · Node.js 22+",
+    command: "bash <(curl -fsSL https://raw.githubusercontent.com/BayazidHabibSiddikee/Sword-CLI/main/scripts/install.sh)",
+    altLabel: "Manual install",
+    altCommand: "git clone https://github.com/BayazidHabibSiddikee/Sword-CLI.git",
+    note: "Linux source installer for the current preview. Windows and macOS support are planned for a later release.",
   },
 ];
 

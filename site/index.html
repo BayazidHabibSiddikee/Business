@@ -37,6 +37,7 @@
     <nav class="nav-links" aria-label="Main navigation">
       <a href="#install">Install</a>
       <a href="#features">Features</a>
+      <a href="#web-interface">Web UI</a>
       <a href="#workflow">Workflow</a>
       <a href="#personas">Personas</a>
       <a href="#pricing">Pricing</a>
@@ -248,6 +249,43 @@
       </div>
     </section>
 
+    <!-- WEB INTERFACE -->
+    <section class="section alt" id="web-interface">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">WEB INTERFACE</span>
+          <h2>One platform. Two deliberate interfaces.</h2>
+          <p>Launch the companion web workbench with <code>node sword.mjs</code> to configure providers, MCP servers, knowledge, Security Lab, and Engineering Lab — then direct execution from the TUI. Click any view to inspect.</p>
+        </div>
+        <div class="web-grid gallery reveal">
+          <figure class="web-card">
+            <img src="assets/workbench.png" loading="lazy" alt="SwordCLI Web Workbench — control plane for agents, providers, knowledge, connections, and labs" />
+            <figcaption>
+              <span class="web-tag">WORKBENCH</span>
+              <h3>Control plane &amp; configuration</h3>
+              <p>Manage Agents &amp; MCP, Providers &amp; API keys, Documents &amp; knowledge, External connections, and Usage &amp; activity.</p>
+            </figcaption>
+          </figure>
+          <figure class="web-card">
+            <img src="assets/security-lab.png" loading="lazy" alt="SwordCLI Security Lab — authorized penetration testing tool inventory and engagement workflow" />
+            <figcaption>
+              <span class="web-tag">SECURITY LAB</span>
+              <h3>Authorized security workspace</h3>
+              <p>Track tool readiness across <code>nmap</code>, <code>nikto</code>, <code>ffuf</code>, <code>semgrep</code>, <code>gitleaks</code>, and <code>trivy</code> with scoped <code>/mission</code> engagements.</p>
+            </figcaption>
+          </figure>
+          <figure class="web-card">
+            <img src="assets/engineering-lab.png" loading="lazy" alt="SwordCLI Engineering Lab — KiCad, ngspice, Arduino, esptool, ROS 2, and FreeCAD adapters" />
+            <figcaption>
+              <span class="web-tag">ENGINEERING LAB</span>
+              <h3>Hardware, PCB &amp; robotics lab</h3>
+              <p>Inspect Electronics / PCB (<code>kicad-cli</code>, <code>ngspice</code>), Embedded / Firmware (<code>arduino-cli</code>, <code>esptool</code>), ROS 2, and CAD / 3D tools.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <!-- COMPARISON -->
     <section class="section">
       <div class="wrap">
@@ -345,6 +383,12 @@
     </div>
     <div class="wrap foot-bottom"><span>© <span id="year"></span> SwordCLI. MIT licensed.</span><span>Built with care, shipped with 390+ tests.</span></div>
   </footer>
+
+  <!-- Lightbox modal for screenshots -->
+  <div class="lightbox" id="lightbox" hidden aria-modal="true" role="dialog" aria-label="Screenshot preview">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
 
   <script src="app.js"></script>
 </body>

@@ -63,14 +63,11 @@ export default function HomePage() {
               </div>
 
               <h1 className="text-[clamp(2.25rem,4.4vw,3.75rem)] font-bold leading-[1.08] tracking-tight text-zinc-50 max-w-2xl">
-                Ship whole-repo changes directly from your terminal.
+                A technical AI workspace, from terminal to workbench.
               </h1>
 
               <p className="text-base sm:text-lg leading-relaxed text-zinc-400 max-w-xl">
-                SwordCLI is an autonomous command-line coding agent built in the
-                lineage of Claude Code, Antigravity, and Codex CLI. It maps your
-                repository, plans multi-file patches, runs tests in an isolated
-                sandbox, and works with any frontier or local model.
+                SwordCLI is a local-first terminal AI agent and companion workbench. Configure model providers, connections, knowledge, APIs, MCP servers, and skills in the web interface—then use the terminal for agentic work with local control.
               </p>
 
               <div className="flex flex-wrap items-center gap-5 pt-2">
@@ -79,7 +76,7 @@ export default function HomePage() {
                   onClick={() => scrollToSection("playground")}
                   className="inline-flex min-h-11 items-center gap-2 px-5 py-2.5 text-sm font-semibold text-zinc-950 bg-amber-400 hover:bg-amber-300 active:scale-[0.98] rounded-md transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090b]"
                 >
-                  Open Live Playground
+                  Explore Workflow Demo
                   <ArrowDown className="h-4 w-4" aria-hidden="true" />
                 </button>
 
@@ -184,10 +181,10 @@ export default function HomePage() {
             </div>
             <div>
               <p className="font-mono text-xl font-semibold text-zinc-100 tabular-nums">
-                4+ Providers
+                Multi-provider
               </p>
               <p className="text-xs text-zinc-400 mt-1">
-                Claude, Gemini, GPT-5 Codex, and local Ollama
+                Connect compatible hosted and local model providers
               </p>
             </div>
             <div>
@@ -283,7 +280,7 @@ export default function HomePage() {
               SwordCLI
             </span>
             <p className="text-xs text-zinc-500">
-              MIT License · Open-source coding agent built for terminal-native
+              MIT License · Open-source technical AI workspace built for terminal-first work
               engineers
             </p>
           </div>

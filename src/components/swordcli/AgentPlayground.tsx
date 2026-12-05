@@ -513,10 +513,10 @@ export function AgentPlayground({ externalCommand }: AgentPlaygroundProps) {
       <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="space-y-2">
           <p className="text-xs font-medium text-zinc-400">
-            Interactive Agent Sandbox · Live Diff &amp; Approval Flow
+            Interactive workflow concept · Simulated steps
           </p>
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-100">
-            Watch SwordCLI plan, edit, and verify across a real repository
+            Explore how a terminal agent can plan, edit, and verify work
           </h2>
         </div>
 

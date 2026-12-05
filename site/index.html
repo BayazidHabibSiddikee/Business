@@ -1,395 +1,125 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#08090c" />
-  <title>SwordCLI — Built for Hackers and Engineers. Open to Everyone.</title>
-  <meta name="description" content="Built for engineers and ethical hackers. A local-first AI command line for building, debugging, researching, and automating real technical work." />
-  <meta property="og:title" content="SwordCLI — Local-First AI Coding & Engineering Terminal Agent" />
-  <meta property="og:description" content="Built for hackers and engineers. Open to everyone. Local-first, open-source, and MIT licensed." />
-  <meta property="og:type" content="website" />
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b10">
+  <title>Sword Hall — Build with purpose. Restore peace.</title>
+  <meta name="description" content="Sword Hall is a home for purposeful technology: tools and ideas built to help people understand, create, repair, protect, and restore peace.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sword Hall — Build with purpose. Restore peace.">
+  <meta property="og:description" content="A hall for builders. A future shaped by curiosity, responsibility, and peace.">
+  <link rel="icon" href="hall.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="hall.css">
 </head>
 <body>
-  <!-- Icon sprite -->
-  <svg class="sprite" aria-hidden="true" width="0" height="0">
-    <symbol id="i-terminal" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 10l3 2-3 2m5 0h4" /></symbol>
-    <symbol id="i-providers" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M19 5l-3 3M8 16l-3 3"/></symbol>
-    <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11a3 3 0 1 0-1-5.8M18 20c0-2.2-.8-4.2-2-5.6"/></symbol>
-    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v6m6-6v6M6 9h12v3a6 6 0 0 1-12 0V9Zm6 9v3"/></symbol>
-    <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 5 1V5a3 3 0 0 0-2-1Zm6 0a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-5 1V5a3 3 0 0 1 2-1Z"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
-    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
-    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-2c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.6 1 1.6 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.7-1.4-2.3-.3-4.7-1.2-4.7-5.2 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.7 9.7 0 0 1 5.1 0c2-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 4-2.4 4.9-4.7 5.2.4.3.7 1 .7 2v2.9c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
-  </svg>
-
-  <header class="nav" id="nav">
-    <a class="brand" href="#top" aria-label="SwordCLI home">
-      <img src="favicon.svg" alt="" width="34" height="34" />
-      <span>SwordCLI</span>
-    </a>
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="#install">Install</a>
-      <a href="#features">Features</a>
-      <a href="#web-interface">Web UI</a>
-      <a href="#workflow">Workflow</a>
-      <a href="#personas">Personas</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
-      <a href="donate.html">Support</a>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Sword Hall home"><img src="hall.svg" alt="" width="34" height="34"><span>SWORD HALL</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#purpose">Purpose</a><a href="#products">Products</a><a href="#creed">The Creed</a>
     </nav>
-    <a class="btn btn-sm btn-ghost" href="https://github.com/BayazidHabibSiddikee/Sword-CLI" target="_blank" rel="noopener">
-      <svg class="ico"><use href="#i-github"/></svg> GitHub
-    </a>
-    <a class="btn btn-sm btn-primary nav-cta" href="#install">Install now <svg class="ico"><use href="#i-arrow"/></svg></a>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <a class="top-cta" href="#products">Enter the Hall <span>↗</span></a>
   </header>
 
   <main id="top">
-    <!-- HERO -->
     <section class="hero">
-      <div class="glow glow-a"></div><div class="glow glow-b"></div>
-      <div class="wrap hero-grid">
-        <div class="hero-copy reveal">
-          <div class="eyebrow"><span class="pulse"></span> Platform Preview · Local-first · MIT licensed</div>
-          <h1>Built for hackers and engineers.<br><span class="grad">Open to everyone.</span></h1>
-          <p class="lede">A local-first AI workspace for everyone who wants to build, break, understand, and improve technology. Engineer systems, automate workflows, inspect code, experiment with agents, and explore security on systems you own or are authorised to test.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary btn-lg" href="#install">Install SwordCLI <svg class="ico"><use href="#i-arrow"/></svg></a>
-            <a class="btn btn-outline btn-lg" href="#features">Explore the toolkit <svg class="ico"><use href="#i-arrow"/></svg></a>
-          </div>
-          <div class="hero-meta">
-            <span><svg class="ico"><use href="#i-check"/></svg> Node.js 22+</span>
-            <span><svg class="ico"><use href="#i-check"/></svg> Cross-platform installers</span>
-            <span><svg class="ico"><use href="#i-check"/></svg> 390+ automated tests</span>
-          </div>
+      <div class="hero-noise"></div>
+      <div class="hero-copy">
+        <div class="eyebrow"><i></i> A HOME FOR PURPOSEFUL BUILDERS</div>
+        <h1>Build with purpose.<br><em>Restore peace.</em></h1>
+        <p class="hero-lede">The world has enough things that divide us. We believe in building things that help people understand, create, repair, and protect.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#products">Explore our work <span>↗</span></a>
+          <a class="button quiet" href="#purpose">Why Sword Hall <span>↓</span></a>
         </div>
+        <div class="hero-note"><span class="note-line"></span><span>Still learning. Still building. Still on the mission.</span></div>
+      </div>
+      <div class="hall-art" role="img" aria-label="A symbolic hall of fallen warriors and swords planted in the earth, representing the end of conflict and a choice for peace">
+        <div class="art-label">THE LAST BATTLE IS THE ONE WE CHOOSE NOT TO FIGHT</div>
+        <svg viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="vault" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#27364b"/><stop offset=".52" stop-color="#111923"/><stop offset="1" stop-color="#090b10"/></linearGradient>
+            <linearGradient id="blade" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#52647a"/><stop offset=".45" stop-color="#dce4eb"/><stop offset=".6" stop-color="#8495a9"/><stop offset="1" stop-color="#35465a"/></linearGradient>
+            <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#17202b"/><stop offset="1" stop-color="#080a0e"/></linearGradient>
+            <radialGradient id="light"><stop stop-color="#8ca8c7" stop-opacity=".34"/><stop offset="1" stop-color="#8ca8c7" stop-opacity="0"/></radialGradient>
+          </defs>
+          <path d="M75 535V235C75 94 225 24 450 24s375 70 375 211v300" fill="url(#vault)" stroke="#53657b" stroke-opacity=".55" stroke-width="2"/>
+          <path d="M155 535V251c0-112 118-179 295-179s295 67 295 179v284" fill="none" stroke="#8293a7" stroke-opacity=".22" stroke-width="2"/>
+          <ellipse cx="450" cy="340" rx="310" ry="220" fill="url(#light)"/>
+          <path d="M0 510Q150 465 290 505T600 495T900 505V620H0Z" fill="url(#ground)"/>
+          <path d="M0 542Q180 500 330 535T640 526T900 540" fill="none" stroke="#60748a" stroke-opacity=".4"/>
+          <!-- fallen, abstract silhouettes: symbolic, non-graphic -->
+          <g fill="#05070a" stroke="#5c6b7c" stroke-opacity=".55" stroke-width="2">
+            <path d="M80 500q18-25 52-21l55 13 42-12 34 17-17 19-61 4-48 27-42-8-38-17z"/>
+            <circle cx="111" cy="480" r="18"/>
+            <path d="M290 535q25-32 65-20l48 18 54-7 28 20-22 19-61-4-50 23-44-10-32-21z"/>
+            <circle cx="318" cy="511" r="19"/>
+            <path d="M565 532q28-31 67-17l51 17 53-9 30 21-18 20-63-1-48 25-46-12-35-21z"/>
+            <circle cx="593" cy="510" r="18"/>
+            <path d="M735 496q19-23 48-15l45 13 33-6 26 19-16 17-47 0-38 21-37-8-28-17z"/>
+            <circle cx="758" cy="478" r="16"/>
+          </g>
+          <!-- swords planted across the hall -->
+          <g stroke-linejoin="round">
+            <g transform="translate(175 0) rotate(-18 0 390)"><path d="M0 82 9 380 0 423-9 380Z" fill="url(#blade)" stroke="#aab8c7"/><path d="M-31 360H31" stroke="#c3a66f" stroke-width="10"/><path d="M0 423v45" stroke="#8c6e45" stroke-width="12"/><path d="M-9 100 0 70 9 100" fill="#dbe4ee"/></g>
+            <g transform="translate(340 0) rotate(12 0 390)"><path d="M0 35 8 365 0 411-8 365Z" fill="url(#blade)" stroke="#aab8c7"/><path d="M-28 348H28" stroke="#c3a66f" stroke-width="9"/><path d="M0 411v48" stroke="#8c6e45" stroke-width="11"/></g>
+            <g transform="translate(500 0) rotate(-8 0 390)"><path d="M0 12 8 372 0 418-8 372Z" fill="url(#blade)" stroke="#aab8c7"/><path d="M-30 354H30" stroke="#c3a66f" stroke-width="10"/><path d="M0 418v48" stroke="#8c6e45" stroke-width="12"/></g>
+            <g transform="translate(690 0) rotate(20 0 390)"><path d="M0 92 8 376 0 417-8 376Z" fill="url(#blade)" stroke="#aab8c7"/><path d="M-29 354H29" stroke="#c3a66f" stroke-width="9"/><path d="M0 417v45" stroke="#8c6e45" stroke-width="11"/></g>
+          </g>
+          <g fill="#8ea4bd" opacity=".6"><circle cx="450" cy="150" r="2"/><circle cx="280" cy="205" r="2"/><circle cx="620" cy="190" r="2"/><circle cx="110" cy="310" r="1.5"/><circle cx="790" cy="300" r="1.5"/></g>
+          <path d="M450 550v-55m-12 14 12-14 12 14" stroke="#c9a96e" stroke-width="2" fill="none" opacity=".8"/>
+        </svg>
+        <div class="art-caption"><span>THE HALL OF WHAT REMAINS</span><span>✦</span><span>THE WORK OF PEACE BEGINS HERE</span></div>
+      </div>
+      <div class="hero-bottom"><span>01 / THE BEGINNING</span><span>OBSIDIAN · STEEL · LIGHT</span><span>SCROLL TO DISCOVER ↓</span></div>
+    </section>
 
-        <div class="terminal reveal" id="terminal">
-          <div class="term-bar">
-            <span class="dots"><i></i><i></i><i></i></span>
-            <span class="term-title">~/projects/atlas — sword tui</span>
-            <span class="term-badge">LIVE</span>
-          </div>
-          <div class="term-body" id="termBody" aria-label="SwordCLI terminal demo"></div>
-          <div class="term-foot"><span class="status-dot"></span> session persisted · dual-MCP ready · g4f fallback active</div>
+    <section class="purpose section" id="purpose">
+      <div class="section-index">I — OUR PURPOSE</div>
+      <div class="purpose-grid">
+        <h2>Strength is not what we can destroy.<br><em>It is what we choose to protect.</em></h2>
+        <div class="purpose-copy">
+          <p>Sword Hall is a home for ideas, tools, and people who want technology to serve something greater than itself. We build for understanding, independence, creativity, and the quiet work of making life better.</p>
+          <p>The swords in this hall are not trophies. They are reminders of what conflict leaves behind—and of the responsibility that comes with having the power to build.</p>
         </div>
       </div>
-      <div class="wrap hero-foot reveal">
-        <span class="mini-label">BUILT FOR</span>
-        <div class="chips">
-          <span>Software engineers</span><span>Embedded &amp; robotics builders</span><span>Ethical hackers</span><span>Security researchers</span><span>Open-source makers</span>
-        </div>
+      <div class="principles">
+        <article><span>01</span><h3>Build to empower</h3><p>Give people tools that expand what they can learn, make, and achieve.</p></article>
+        <article><span>02</span><h3>Understand before acting</h3><p>Stay curious. Question assumptions. Learn how systems really work.</p></article>
+        <article><span>03</span><h3>Protect what matters</h3><p>Use capability with care, respect, and responsibility.</p></article>
+        <article><span>04</span><h3>Share the forge</h3><p>Open knowledge, useful software, and honest collaboration make us stronger.</p></article>
       </div>
     </section>
 
-    <!-- INSTALL / QUICK START -->
-    <section class="section alt" id="install">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="kicker">QUICK INSTALL</span>
-          <h2>Up and running in one command.</h2>
-          <p>Requires <strong>Node.js 22+</strong> and <strong>Git</strong>. Choose your platform or clone manually.</p>
+    <section class="products section" id="products">
+      <div class="section-index">II — THE FORGE / OUR PRODUCTS</div>
+      <div class="section-heading"><div><p class="eyebrow">TOOLS WITH A PURPOSE</p><h2>First from the forge.</h2></div><p>We start with one product. The hall has room for many more.</p></div>
+      <article class="product-card">
+        <div class="product-emblem"><img src="hall.svg" alt="" width="72" height="72"><span>PRODUCT 001</span></div>
+        <div class="product-main">
+          <div class="product-status">AVAILABLE · LINUX PREVIEW</div>
+          <h3>SwordCLI</h3>
+          <p class="product-tagline">A local-first AI command center for people who build.</p>
+          <p>Bring models, tools, knowledge, and engineering workflows into one terminal workspace. Work with your code, inspect changes, connect MCP tools, and keep control of what runs on your machine.</p>
+          <div class="product-tags"><span>AI agents</span><span>Engineering</span><span>Local-first</span><span>Open source</span></div>
+          <div class="product-actions"><a class="button primary" href="sword-cli.html">Enter SwordCLI <span>↗</span></a><a class="text-link" href="https://github.com/BayazidHabibSiddikee/Sword-CLI" target="_blank" rel="noopener">Source on GitHub ↗</a></div>
         </div>
-
-        <div class="install-box reveal">
-          <div class="install-tabs" role="tablist" aria-label="Installation platforms">
-            <button role="tab" aria-selected="true" aria-controls="inst-unix" id="instbtn-unix">Linux / macOS</button>
-            <button role="tab" aria-selected="false" aria-controls="inst-win" id="instbtn-win">Windows (PowerShell)</button>
-            <button role="tab" aria-selected="false" aria-controls="inst-manual" id="instbtn-manual">Manual / Full Stack</button>
-          </div>
-
-          <div class="install-panel" role="tabpanel" id="inst-unix" aria-labelledby="instbtn-unix">
-            <div class="copy-row">
-              <pre><code>bash &lt;(curl -fsSL https://raw.githubusercontent.com/BayazidHabibSiddikee/Sword-CLI/main/scripts/install.sh)</code></pre>
-              <button class="btn btn-sm btn-outline copy-btn" data-copy="bash <(curl -fsSL https://raw.githubusercontent.com/BayazidHabibSiddikee/Sword-CLI/main/scripts/install.sh)">
-                <svg class="ico"><use href="#i-copy"/></svg> <span>Copy</span>
-              </button>
-            </div>
-            <p class="install-sub">Manage anytime: <code>~/.sword-cli/scripts/install.sh --doctor</code> · <code>--update</code> · <code>--uninstall</code></p>
-          </div>
-
-          <div class="install-panel" role="tabpanel" id="inst-win" aria-labelledby="instbtn-win" hidden>
-            <div class="copy-row">
-              <pre><code>irm https://raw.githubusercontent.com/BayazidHabibSiddikee/Sword-CLI/main/scripts/install.ps1 | iex</code></pre>
-              <button class="btn btn-sm btn-outline copy-btn" data-copy="irm https://raw.githubusercontent.com/BayazidHabibSiddikee/Sword-CLI/main/scripts/install.ps1 | iex">
-                <svg class="ico"><use href="#i-copy"/></svg> <span>Copy</span>
-              </button>
-            </div>
-            <p class="install-sub">PowerShell one-liner. Verifies Node.js 22+ and links the <code>sword</code> command.</p>
-          </div>
-
-          <div class="install-panel" role="tabpanel" id="inst-manual" aria-labelledby="instbtn-manual" hidden>
-            <div class="copy-row">
-              <pre><code>git clone https://github.com/BayazidHabibSiddikee/Sword-CLI.git &amp;&amp; cd Sword-CLI &amp;&amp; npm install &amp;&amp; ./sword.mjs up</code></pre>
-              <button class="btn btn-sm btn-outline copy-btn" data-copy="git clone https://github.com/BayazidHabibSiddikee/Sword-CLI.git && cd Sword-CLI && npm install && ./sword.mjs up">
-                <svg class="ico"><use href="#i-copy"/></svg> <span>Copy</span>
-              </button>
-            </div>
-            <p class="install-sub">Starts Companion API + Web UI at <code>http://127.0.0.1:3553</code> (<code>/keys</code>, <code>/agent</code>, <code>/connections</code>, <code>/knowledge</code>).</p>
-          </div>
-
-          <div class="platform-strip">
-            <span class="plat-pill ok"><strong>Linux</strong> · Passed</span>
-            <span class="plat-pill warn"><strong>Windows</strong> · Testing</span>
-            <span class="plat-pill exp"><strong>macOS</strong> · Experimental</span>
-          </div>
-        </div>
-      </div>
+        <div class="product-aside"><div class="big-number">001</div><span>THE FIRST BLADE</span><div class="aside-line"></div><span>BUILT FOR HACKERS<br>AND ENGINEERS.<br>OPEN TO EVERYONE.</span></div>
+      </article>
+      <div class="future-row"><div><span class="future-mark">+</span><div><strong>The forge is not finished.</strong><p>More tools and experiments will find their place here as they are ready.</p></div></div><span class="future-label">FUTURE PRODUCTS / IN DEVELOPMENT</span></div>
     </section>
 
-    <!-- PROBLEM -->
-    <section class="section problem">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="kicker">THE PROBLEM</span>
-          <h2>Another chat window isn't a workflow.</h2>
-          <p>Most AI tools ask you to copy code out of your editor, paste it into a browser, then paste the answer back. You lose context, you lose control, and you lose the thread.</p>
-        </div>
-        <div class="split">
-          <div class="card soft reveal">
-            <h3 class="muted-title">The usual loop</h3>
-            <ol class="pain">
-              <li>Copy the file into a chat window</li>
-              <li>Explain the project again, from scratch</li>
-              <li>Get an answer you can't quite apply</li>
-              <li>Repeat when the next error shows up</li>
-            </ol>
-          </div>
-          <div class="card accent reveal">
-            <h3 class="muted-title">With SwordCLI</h3>
-            <ol class="gain">
-              <li>Ask from inside the repo — context is already there</li>
-              <li>Switch models mid-session when one struggles</li>
-              <li>Inspect a real diff before any file is written</li>
-              <li>Approve, reject, or roll back — sessions persist</li>
-            </ol>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FEATURES -->
-    <section class="section" id="features">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="kicker">CAPABILITIES</span>
-          <h2>Everything you need. Nothing you don't.</h2>
-          <p>One CLI, assembled from the parts that actually matter for shipping code.</p>
-        </div>
-        <div class="feature-grid">
-          <article class="feature reveal"><span class="ficon"><svg class="ico"><use href="#i-providers"/></svg></span><h3>Multi-provider routing</h3><p>OpenAI-compatible endpoints (DeepSeek, OpenRouter, Ollama, LM Studio) plus a built-in <code>g4f</code> fallback so a session never dies because a provider did.</p></article>
-          <article class="feature reveal"><span class="ficon"><svg class="ico"><use href="#i-team"/></svg></span><h3>Multi-agent team mode</h3><p>Run <code>/team</code> to put specialised personas in a round-robin discussion — useful when an architecture decision needs more than one point of view.</p></article>
-          <article class="feature reveal"><span class="ficon"><svg class="ico"><use href="#i-plug"/></svg></span><h3>Dual-MCP architecture</h3><p>Consume external MCP servers with <code>sword mcp add</code> or expose SwordCLI's own RAG &amp; skills via <code>sword mcp serve</code> — plus manage connectors in the Web UI.</p></article>
-          <article class="feature reveal"><span class="ficon"><svg class="ico"><use href="#i-brain"/></svg></span><h3>Hybrid RAG + live search</h3><p>Local BM25, TF-IDF cosine and SQLite FTS5 retrieval over skills and docs (<code>npm run rag:index</code>), paired with DuckDuckGo web search.</p></article>
-          <article class="feature reveal"><span class="ficon"><svg class="ico"><use href="#i-shield"/></svg></span><h3>Approval gates you can trust</h3><p>Path validation, session-scoped grants, unified diffs before writes, loop detection and declared degraded mode. You see what changes before it changes.</p></article>
-          <article class="feature reveal"><span class="ficon"><svg class="ico"><use href="#i-clock"/></svg></span><h3>Companion Web UI &amp; TUI</h3><p>Launch <code>sword tui</code> in the shell or <code>./sword.mjs up</code> for the Companion Web UI at <code>127.0.0.1:3553</code> with <code>/keys</code>, <code>/agent</code>, <code>/connections</code>, and <code>/knowledge</code>.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <!-- WORKFLOW / TABS -->
-    <section class="section alt" id="workflow">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="kicker">HOW IT FEELS</span>
-          <h2>Three ways to put it to work.</h2>
-          <p>Same session, same context. Pick the mode that fits the problem.</p>
-        </div>
-        <div class="tabs reveal">
-          <div class="tab-list" role="tablist" aria-label="Workflow examples">
-            <button role="tab" aria-selected="true" aria-controls="tab-ask" id="tabbtn-ask">CLI &amp; TUI</button>
-            <button role="tab" aria-selected="false" aria-controls="tab-team" id="tabbtn-team">Team Mode</button>
-            <button role="tab" aria-selected="false" aria-controls="tab-routine" id="tabbtn-routine">Dual-MCP &amp; Web</button>
-          </div>
-          <div class="tab-panel" role="tabpanel" id="tab-ask" aria-labelledby="tabbtn-ask">
-            <div class="code"><span class="prompt">$</span> sword tui
-<span class="dim">→ full interactive terminal UI with tab completion &amp; diff approvals</span>
-<span class="prompt">$</span> sword --prompt "refactor this to async/await" --cwd ./my-project
-<span class="dim">→ streams the answer, asks before writing, keeps a diff you can review</span></div>
-          </div>
-          <div class="tab-panel" role="tabpanel" id="tab-team" aria-labelledby="tabbtn-team" hidden>
-            <div class="code"><span class="prompt">sword&gt;</span> /team
-<span class="dim">Sable Chen</span>    review the approach for race conditions
-<span class="dim">Turing Voss</span>   check the invariants and edge cases
-<span class="dim">Dr. Ada Vance</span> verify the maths behind the budget
-<span class="dim">→ one decision, three specialists, one persistent session</span></div>
-          </div>
-          <div class="tab-panel" role="tabpanel" id="tab-routine" aria-labelledby="tabbtn-routine" hidden>
-            <div class="code"><span class="prompt">$</span> sword mcp serve
-<span class="dim">→ exposes SwordCLI's hybrid RAG &amp; skills as an MCP server</span>
-<span class="prompt">$</span> ./sword.mjs up
-<span class="dim">→ opens Companion Web UI on http://127.0.0.1:3553 (/agent, /connections, /knowledge)</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PERSONAS -->
-    <section class="section" id="personas">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="kicker">THE CREW</span>
-          <h2>Ten characters. Real specialisms.</h2>
-          <p>Each persona is a stateful agent with its own tools, memory and point of view. Four of them are built for serious engineering work.</p>
-        </div>
-        <div class="persona-grid">
-          <article class="persona reveal featured"><div class="p-top"><span class="avatar">TV</span><span class="badge">27 tools</span></div><h3>Turing Voss</h3><p class="role">Logic puzzle master</p><p>Algorithms, benchmarks, complexity analysis and problem generation.</p></article>
-          <article class="persona reveal featured"><div class="p-top"><span class="avatar">SC</span><span class="badge">28 tools</span></div><h3>Sable Chen</h3><p class="role">Pragmatic engineer</p><p>Git history, diffs, log analysis, CI/CD generation and code review.</p></article>
-          <article class="persona reveal featured"><div class="p-top"><span class="avatar">DA</span><span class="badge">26 tools</span></div><h3>Dr. Ada Vance</h3><p class="role">Computational mathematician</p><p>Symbolic maths, LaTeX, proof verification and maths documents.</p></article>
-          <article class="persona reveal featured"><div class="p-top"><span class="avatar">KV</span><span class="badge">27 tools</span></div><h3>Kael Vector</h3><p class="role">ML engineer / architect</p><p>Training scripts, metrics, preprocessing, datasets and architecture comparisons.</p></article>
-        </div>
-        <p class="more-crew reveal">And the rest of the roster: <strong>Izuku Midoriya</strong>, <strong>Mahina Artemis</strong>, <strong>Muhan Haswaz</strong>, <strong>Plastos Jiade</strong>, <strong>Monk Maecenas</strong> and <strong>Prince Rishad</strong> — philosophy, strategy, markets, research, stories and culture.</p>
-      </div>
-    </section>
-
-    <!-- WEB INTERFACE -->
-    <section class="section alt" id="web-interface">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="kicker">WEB INTERFACE</span>
-          <h2>One platform. Two deliberate interfaces.</h2>
-          <p>Launch the companion web workbench with <code>node sword.mjs</code> to configure providers, MCP servers, knowledge, Security Lab, and Engineering Lab — then direct execution from the TUI. Click any view to inspect.</p>
-        </div>
-        <div class="web-grid gallery reveal">
-          <figure class="web-card">
-            <img src="assets/workbench.png" loading="lazy" alt="SwordCLI Web Workbench — control plane for agents, providers, knowledge, connections, and labs" />
-            <figcaption>
-              <span class="web-tag">WORKBENCH</span>
-              <h3>Control plane &amp; configuration</h3>
-              <p>Manage Agents &amp; MCP, Providers &amp; API keys, Documents &amp; knowledge, External connections, and Usage &amp; activity.</p>
-            </figcaption>
-          </figure>
-          <figure class="web-card">
-            <img src="assets/security-lab.png" loading="lazy" alt="SwordCLI Security Lab — authorized penetration testing tool inventory and engagement workflow" />
-            <figcaption>
-              <span class="web-tag">SECURITY LAB</span>
-              <h3>Authorized security workspace</h3>
-              <p>Track tool readiness across <code>nmap</code>, <code>nikto</code>, <code>ffuf</code>, <code>semgrep</code>, <code>gitleaks</code>, and <code>trivy</code> with scoped <code>/mission</code> engagements.</p>
-            </figcaption>
-          </figure>
-          <figure class="web-card">
-            <img src="assets/engineering-lab.png" loading="lazy" alt="SwordCLI Engineering Lab — KiCad, ngspice, Arduino, esptool, ROS 2, and FreeCAD adapters" />
-            <figcaption>
-              <span class="web-tag">ENGINEERING LAB</span>
-              <h3>Hardware, PCB &amp; robotics lab</h3>
-              <p>Inspect Electronics / PCB (<code>kicad-cli</code>, <code>ngspice</code>), Embedded / Firmware (<code>arduino-cli</code>, <code>esptool</code>), ROS 2, and CAD / 3D tools.</p>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- COMPARISON -->
-    <section class="section">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="kicker">WHY SWORDCLI</span>
-          <h2>Built for the terminal, not beside it.</h2>
-        </div>
-        <div class="table-wrap reveal">
-          <table>
-            <thead><tr><th></th><th>Browser chatbot</th><th class="hi">SwordCLI</th></tr></thead>
-            <tbody>
-              <tr><th>Where it runs</th><td>Another tab</td><td class="hi">Inside your repo + Companion Web UI</td></tr>
-              <tr><th>Project context</th><td>You paste it in</td><td class="hi">Already on disk, retrieved with hybrid RAG</td></tr>
-              <tr><th>Model choice</th><td>One provider</td><td class="hi">Any OpenAI-compatible endpoint + g4f fallback</td></tr>
-              <tr><th>Tools &amp; MCP</th><td>Limited plugins</td><td class="hi">Dual-MCP: consume &amp; serve tools natively</td></tr>
-              <tr><th>File changes</th><td>Copy and paste</td><td class="hi">Diff shown first, approval required</td></tr>
-              <tr><th>Multiple agents</th><td>Rarely</td><td class="hi"><code>/team</code> round-robin built in</td></tr>
-              <tr><th>Data &amp; sessions</th><td>In their cloud</td><td class="hi">Local, durable, yours</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- PRICING -->
-    <section class="section alt" id="pricing">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="kicker">PRICING</span>
-          <h2>Start free. Go deeper when you're ready.</h2>
-          <p>The core CLI is MIT licensed. Paid tiers are being shaped with early users — join the waitlist to help decide what they include.</p>
-        </div>
-        <div class="price-grid">
-          <article class="price reveal">
-            <span class="plan">Community</span><div class="amount">$0</div><p class="plan-desc">The full open-source CLI. Forever free.</p>
-            <ul><li><svg class="ico"><use href="#i-check"/></svg> All core features &amp; 10 personas</li><li><svg class="ico"><use href="#i-check"/></svg> Dual-MCP, hybrid RAG, web search</li><li><svg class="ico"><use href="#i-check"/></svg> MIT licensed &amp; self-hosted Web UI</li></ul>
-            <a class="btn btn-outline full" href="https://github.com/BayazidHabibSiddikee/Sword-CLI" target="_blank" rel="noopener">View on GitHub</a>
-          </article>
-          <article class="price popular reveal">
-            <span class="ribbon">EARLY ACCESS</span>
-            <span class="plan">Pro</span><div class="amount">TBA</div><p class="plan-desc">Packaged installers, signed updates and priority support.</p>
-            <ul><li><svg class="ico"><use href="#i-check"/></svg> AppImage / .deb / .exe / .msi builds</li><li><svg class="ico"><use href="#i-check"/></svg> Signed releases &amp; auto-update</li><li><svg class="ico"><use href="#i-check"/></svg> Priority support and docs</li></ul>
-            <a class="btn btn-primary full" href="#waitlist">Join the waitlist</a>
-          </article>
-          <article class="price reveal">
-            <span class="plan">Team</span><div class="amount">Custom</div><p class="plan-desc">For teams that want shared configuration and governance.</p>
-            <ul><li><svg class="ico"><use href="#i-check"/></svg> Shared personas &amp; routines</li><li><svg class="ico"><use href="#i-check"/></svg> Central policy and audit trail</li><li><svg class="ico"><use href="#i-check"/></svg> Onboarding help</li></ul>
-            <a class="btn btn-outline full" href="#waitlist">Talk to us</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="section" id="faq">
-      <div class="wrap faq-wrap">
-        <div class="section-head reveal">
-          <span class="kicker">FAQ</span>
-          <h2>Good questions.</h2>
-        </div>
-        <div class="faq reveal">
-          <details><summary>Is SwordCLI really free?</summary><p>Yes. The CLI is MIT licensed and the source is public. The Pro and Team tiers are about convenience — packaged installers, signed updates, documentation and support — not locking core features away.</p></details>
-          <details><summary>Do I need my own API keys?</summary><p>You can use any OpenAI-compatible provider (DeepSeek, OpenRouter, Ollama, LM Studio) or the built-in <code>g4f</code> fallback provider. Keys stay on your machine.</p></details>
-          <details><summary>Does it work offline?</summary><p>Local models and the local hybrid RAG index (BM25 + FTS5 + TF-IDF) work without a network connection. Live web search and remote providers require connectivity.</p></details>
-          <details><summary>Will it edit my files without asking?</summary><p>No. Mutating tools go through an approval gate with a unified diff. You can grant scoped approvals for a session or reject any change.</p></details>
-          <details><summary>What is the companion Web UI?</summary><p>Run <code>./sword.mjs up</code> to launch the Express API, local SQLite storage, and React Web UI at <code>http://127.0.0.1:3553</code> with pages for <code>/keys</code>, <code>/agent</code>, <code>/connections</code> (MCP connectors), and <code>/knowledge</code>.</p></details>
-          <details><summary>Which platforms are supported?</summary><p>Linux has passed full-stack smoke tests and regression suites; Windows PowerShell installer &amp; dependency checks are in testing; macOS support is experimental. Node.js 22+ is required.</p></details>
-        </div>
-      </div>
-    </section>
-
-    <!-- WAITLIST -->
-    <section class="cta" id="waitlist">
-      <div class="glow glow-c"></div>
-      <div class="wrap cta-inner reveal">
-        <span class="kicker">EARLY ACCESS</span>
-        <h2>Be first in line.</h2>
-        <p>Get release news, packaged installers as soon as they land, and a say in what Pro should include. No noise.</p>
-        <form id="waitlistForm" novalidate>
-          <label class="sr-only" for="email">Email address</label>
-          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required />
-          <button class="btn btn-primary btn-lg" type="submit">Join the waitlist <svg class="ico"><use href="#i-arrow"/></svg></button>
-        </form>
-        <p class="form-note" id="formNote" role="status" aria-live="polite">We'll only email about SwordCLI releases.</p>
+    <section class="creed section" id="creed">
+      <div class="section-index">III — THE CREED</div>
+      <div class="creed-inner">
+        <div class="creed-mark">SH<span>✦</span></div>
+        <p class="eyebrow">A NOTE FROM THE HALL</p>
+        <h2>We did not come here to collect badges.<br>We came here to <em>build.</em></h2>
+        <p class="creed-copy">A project begins with a question. A skill grows through practice. A better world is made one useful thing at a time. We believe the building is the point—and the mission continues long after the first release.</p>
+        <div class="creed-signoff">STILL LEARNING. STILL BUILDING. STILL ON THE MISSION.</div>
       </div>
     </section>
   </main>
-
-  <footer class="footer">
-    <div class="wrap foot-grid">
-      <div><a class="brand" href="#top"><img src="favicon.svg" alt="" width="30" height="30" /><span>SwordCLI</span></a><p class="foot-copy">Built for engineers. Open to hackers. Made for curious minds who build.</p></div>
-      <div><h4>Product</h4><a href="#install">Install</a><a href="#features">Features</a><a href="#personas">Personas</a><a href="#pricing">Pricing</a></div>
-      <div><h4>Resources</h4><a href="https://github.com/BayazidHabibSiddikee/Sword-CLI" target="_blank" rel="noopener">Source</a><a href="https://github.com/BayazidHabibSiddikee/Sword-CLI/issues" target="_blank" rel="noopener">Issues</a><a href="donate.html">Support the project</a></div>
-      <div><h4>Contact</h4><a href="#waitlist">Early access</a><a href="donate.html">Donate</a><a href="https://github.com/BayazidHabibSiddikee" target="_blank" rel="noopener">GitHub profile</a></div>
-    </div>
-    <div class="wrap foot-bottom"><span>© <span id="year"></span> SwordCLI. MIT licensed.</span><span>Built with care, shipped with 390+ tests.</span></div>
-  </footer>
-
-  <!-- Lightbox modal for screenshots -->
-  <div class="lightbox" id="lightbox" hidden aria-modal="true" role="dialog" aria-label="Screenshot preview">
-    <button class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
-    <img id="lightboxImg" src="" alt="" />
-  </div>
-
-  <script src="app.js"></script>
+  <footer class="footer"><a class="brand" href="#top"><img src="hall.svg" alt="" width="28" height="28"><span>SWORD HALL</span></a><p>Built with purpose. Open to everyone.</p><span>© 2026 Sword Hall</span></footer>
 </body>
 </html>

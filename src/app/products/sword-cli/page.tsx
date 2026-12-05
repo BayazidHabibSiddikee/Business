@@ -21,7 +21,7 @@ export default function HomePage() {
 
   const heroMethod =
     INSTALL_METHODS.find((m) => m.id === heroPkgId) ?? INSTALL_METHODS[0];
-  const heroPrompt = heroMethod.id === "windows" ? "PS>" : "$";
+  const heroPrompt = "$";
 
   const handleCopyHero = async () => {
     try {

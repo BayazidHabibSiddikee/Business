@@ -32,7 +32,7 @@ export function InstallSection() {
       title: "Launch inside any Git repository",
       detail:
         "SwordCLI indexes your repository locally and opens an interactive coding session.",
-      command: isWindows ? "cd .\\your-repo; sword" : "cd your-repo && sword",
+      command: "cd your-repo && sword",
     },
   ];
 
@@ -130,7 +130,7 @@ export function InstallSection() {
               </button>
             </div>
 
-            {/* Secondary Alternative Command (e.g. WinGet on Windows / curl on macOS) */}
+            {/* Optional secondary command */}
             {activeMethod.altCommand && (
               <div className="flex items-center justify-between gap-3 rounded-lg border border-zinc-800/70 bg-[#0c0c0f] px-4 py-2.5">
                 <div className="flex items-center gap-2.5 overflow-x-auto whitespace-nowrap">

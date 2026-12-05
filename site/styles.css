@@ -312,7 +312,7 @@ thead .hi { color: #bfdbfe; background: rgba(59,130,246,.1); }
   transition: all 0.18s ease;
 }
 .install-tabs [role="tab"][aria-selected="true"] {
-  background: rgba(167, 139, 250, 0.14);
+  background: rgba(59, 130, 246, 0.14);
   color: var(--text);
   border-color: var(--accent);
 }
@@ -370,38 +370,4 @@ thead .hi { color: #bfdbfe; background: rgba(59,130,246,.1); }
 .plat-pill.warn strong { color: #fbbf24; }
 .plat-pill.exp strong { color: var(--accent-2); }
 
-/* ---------- Gallery Lightbox ---------- */
-.gallery figure { cursor: zoom-in; }
-.lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  background: rgba(5, 6, 9, 0.92);
-  backdrop-filter: blur(8px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-}
-.lightbox[hidden] { display: none; }
-.lightbox img {
-  max-width: min(1100px, 94vw);
-  max-height: 88vh;
-  border-radius: 14px;
-  border: 1px solid var(--line-strong);
-  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7);
-}
-.lightbox-close {
-  position: absolute;
-  top: 20px;
-  right: 24px;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  color: var(--text);
-  font-size: 26px;
-  line-height: 1;
-  cursor: pointer;
-}
+

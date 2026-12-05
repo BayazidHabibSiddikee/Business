@@ -74,7 +74,7 @@ export interface TerminalEntry {
 }
 
 export interface InstallMethod {
-  id: "macos" | "windows" | "linux" | "npm";
+  id: "linux";
   label: string;
   shellLabel: string;
   command: string;

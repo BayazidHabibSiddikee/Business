@@ -20,8 +20,6 @@ export const INSTALL_METHODS: InstallMethod[] = [
     label: "Linux",
     shellLabel: "Linux · Node.js 22+",
     command: "bash <(curl -fsSL https://raw.githubusercontent.com/BayazidHabibSiddikee/Sword-CLI/main/scripts/install.sh)",
-    altLabel: "Manual install",
-    altCommand: "git clone https://github.com/BayazidHabibSiddikee/Sword-CLI.git",
     note: "Linux source installer for the current preview. Windows and macOS support are planned for a later release.",
   },
 ];

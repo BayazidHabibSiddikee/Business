@@ -53,6 +53,11 @@ export default function SwordHallHome() {
             <div className="absolute bottom-20 left-[34%] h-2 w-52 -rotate-[28deg] rounded-full bg-amber-200/80"/>
             <div className="absolute bottom-5 left-[14%] h-24 w-48 rotate-[-9deg] rounded-[50%] border border-zinc-500/25 bg-zinc-700/10"/>
             <div className="absolute bottom-4 right-[4%] h-28 w-44 rotate-[12deg] rounded-[50%] border border-zinc-500/25 bg-zinc-700/10"/>
+            <div className="absolute bottom-16 left-[7%] h-36 w-1.5 rotate-[48deg] rounded-full bg-gradient-to-b from-zinc-200 via-zinc-400 to-zinc-700 opacity-70"/>
+            <div className="absolute bottom-12 right-[8%] h-40 w-1.5 -rotate-[62deg] rounded-full bg-gradient-to-b from-amber-100 via-zinc-400 to-zinc-700 opacity-70"/>
+            <div className="absolute bottom-28 right-[31%] h-28 w-1 rotate-[72deg] rounded-full bg-gradient-to-b from-zinc-200 via-zinc-500 to-zinc-800 opacity-60"/>
+            <div className="absolute bottom-3 left-[27%] h-10 w-24 -rotate-[24deg] rounded-full border border-zinc-400/20 bg-zinc-600/10"/>
+            <div className="absolute bottom-1 right-[30%] h-12 w-28 rotate-[18deg] rounded-full border border-zinc-400/20 bg-zinc-600/10"/>
             <p className="absolute bottom-0 left-1/3 font-mono text-[9px] uppercase tracking-[.3em] text-zinc-500">The field grows quiet</p>
           </div>
         </div>

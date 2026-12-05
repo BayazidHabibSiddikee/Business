@@ -1,325 +1,89 @@
-"use client";
+import Link from "next/link";
+import { ArrowUpRight, Compass, Shield, Swords, Terminal, Wrench } from "lucide-react";
 
-import React, { useState } from "react";
-import { ArrowDown, ArrowUpRight, Check, Copy, GitPullRequest, Send } from "lucide-react";
-import { Navbar } from "@/components/swordcli/Navbar";
-import { AgentPlayground } from "@/components/swordcli/AgentPlayground";
-import { CapabilitiesSection } from "@/components/swordcli/CapabilitiesSection";
-import { CommandReference } from "@/components/swordcli/CommandReference";
-import { ComparisonSection } from "@/components/swordcli/ComparisonSection";
-import { InstallSection } from "@/components/swordcli/InstallSection";
-import { CommunityForum } from "@/components/swordcli/CommunityForum";
-import { COMMUNITY_LINKS, INSTALL_METHODS } from "@/components/swordcli/data";
+const products = [
+  {
+    name: "SwordCLI",
+    category: "AI · Developer Tools",
+    description: "A local-first AI command center. Configure providers, tools, knowledge and MCP integrations in the Workbench, then do the work from your terminal.",
+    href: "/products/sword-cli",
+    icon: Terminal,
+    status: "Available · Linux preview",
+  },
+];
 
-export default function HomePage() {
-  const [heroPkgId, setHeroPkgId] = useState(INSTALL_METHODS[0].id);
-  const [copiedHero, setCopiedHero] = useState(false);
-  const [externalCommand, setExternalCommand] = useState<{
-    text: string;
-    nonce: number;
-  } | null>(null);
-
-  const heroMethod =
-    INSTALL_METHODS.find((m) => m.id === heroPkgId) ?? INSTALL_METHODS[0];
-  const heroPrompt = heroMethod.id === "windows" ? "PS>" : "$";
-
-  const handleCopyHero = async () => {
-    try {
-      await navigator.clipboard.writeText(heroMethod.command);
-    } catch {
-      // Fallback for clipboard-restricted preview frames
-    }
-    setCopiedHero(true);
-    window.setTimeout(() => setCopiedHero(false), 1800);
-  };
-
-  const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
-  const handleRunInPlayground = (prompt: string) => {
-    setExternalCommand({ text: prompt, nonce: Date.now() });
-    scrollToSection("playground");
-  };
-
+export default function SwordHallHome() {
   return (
-    <div className="min-h-screen bg-[#09090b] text-zinc-100">
-      <Navbar onInstallClick={() => scrollToSection("install")} />
+    <main className="min-h-screen overflow-hidden bg-[#080b10] text-zinc-100">
+      <header className="relative z-10 mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
+        <Link href="/" className="flex items-center gap-3">
+          <span className="grid h-10 w-10 place-items-center rounded-full border border-amber-300/30 bg-amber-200/5 text-amber-200"><Swords size={20}/></span>
+          <span className="font-semibold tracking-[0.2em]">SWORD HALL</span>
+        </Link>
+        <nav className="hidden items-center gap-8 text-sm text-zinc-400 md:flex">
+          <a href="#purpose" className="hover:text-white">Our purpose</a>
+          <a href="#products" className="hover:text-white">Products</a>
+          <a href="#story" className="hover:text-white">The path</a>
+          <a href="https://github.com/BayazidHabibSiddikee" target="_blank" rel="noreferrer" className="hover:text-white">GitHub ↗</a>
+        </nav>
+        <Link href="/products/sword-cli" className="rounded-full border border-amber-200/40 px-4 py-2 text-sm text-amber-100 transition hover:bg-amber-200 hover:text-zinc-950">Explore SwordCLI <ArrowUpRight className="ml-1 inline" size={14}/></Link>
+      </header>
 
-      <main>
-        {/* Hero Section */}
-        <section className="mx-auto max-w-6xl px-6 pt-16 pb-14 lg:pt-24 lg:pb-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-            <div className="lg:col-span-7 flex flex-col justify-center space-y-6">
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-zinc-400">
-                <span>Autonomous Terminal Coding Agent</span>
-                <span aria-hidden="true">·</span>
-                <span>MIT Open Source</span>
-                <span aria-hidden="true">·</span>
-                <span>macOS, Windows &amp; Linux</span>
-              </div>
-
-              <h1 className="text-[clamp(2.25rem,4.4vw,3.75rem)] font-bold leading-[1.08] tracking-tight text-zinc-50 max-w-2xl">
-                Ship whole-repo changes directly from your terminal.
-              </h1>
-
-              <p className="text-base sm:text-lg leading-relaxed text-zinc-400 max-w-xl">
-                SwordCLI is an autonomous command-line coding agent built in the
-                lineage of Claude Code, Antigravity, and Codex CLI. It maps your
-                repository, plans multi-file patches, runs tests in an isolated
-                sandbox, and works with any frontier or local model.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-5 pt-2">
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("playground")}
-                  className="inline-flex min-h-11 items-center gap-2 px-5 py-2.5 text-sm font-semibold text-zinc-950 bg-amber-400 hover:bg-amber-300 active:scale-[0.98] rounded-md transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090b]"
-                >
-                  Open Live Playground
-                  <ArrowDown className="h-4 w-4" aria-hidden="true" />
-                </button>
-
-                <a
-                  href={COMMUNITY_LINKS.telegramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-300 hover:text-zinc-100 underline underline-offset-4 decoration-zinc-700 hover:decoration-zinc-400 transition-colors whitespace-nowrap shrink-0"
-                >
-                  <Send className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
-                  Daily Status on Telegram
-                </a>
-              </div>
-            </div>
-
-            {/* Right Column: OS-Aware Quick Install Card (macOS, Windows, Linux, npm) */}
-            <div className="lg:col-span-5 flex flex-col justify-between rounded-xl border border-zinc-800/80 bg-[#111114] p-6 space-y-6">
-              <div className="space-y-4">
-                <div className="flex items-center justify-between gap-2 border-b border-zinc-800/80 pb-3">
-                  <span className="text-xs font-medium text-zinc-400">
-                    Quick Install
-                  </span>
-                  <div className="flex items-center gap-1">
-                    {INSTALL_METHODS.map((method) => (
-                      <button
-                        key={method.id}
-                        type="button"
-                        onClick={() => setHeroPkgId(method.id)}
-                        className={`px-2.5 py-1 text-xs font-mono rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                          heroPkgId === method.id
-                            ? "bg-zinc-800 text-zinc-100"
-                            : "text-zinc-500 hover:text-zinc-300"
-                        }`}
-                      >
-                        {method.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between gap-3 rounded-lg border border-zinc-800 bg-[#09090b] px-4 py-3.5">
-                  <code className="font-mono text-xs sm:text-sm text-zinc-100 overflow-x-auto whitespace-nowrap">
-                    <span className="text-amber-400 select-none mr-2">
-                      {heroPrompt}
-                    </span>
-                    {heroMethod.command}
-                  </code>
-                  <button
-                    type="button"
-                    onClick={handleCopyHero}
-                    aria-label="Copy install command"
-                    className="inline-flex min-h-8 items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-zinc-300 hover:text-zinc-100 bg-zinc-900 border border-zinc-800 rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                  >
-                    {copiedHero ? (
-                      <>
-                        <Check
-                          className="h-3.5 w-3.5 text-emerald-400"
-                          aria-hidden="true"
-                        />
-                        <span className="text-emerald-400">Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Copy</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-
-                <p className="text-xs text-zinc-500 leading-relaxed">
-                  {heroMethod.shellLabel} · {heroMethod.note}
-                </p>
-              </div>
-
-              <div className="border-t border-zinc-800/80 pt-4 space-y-2 font-mono text-xs">
-                <p className="text-zinc-500">First session in any repo:</p>
-                <div className="text-zinc-300 space-y-1">
-                  <p>
-                    <span className="text-zinc-500 select-none mr-2">
-                      {heroPrompt}
-                    </span>
-                    sword &quot;migrate auth cookies to SameSite=Lax and run tests&quot;
-                  </p>
-                  <p className="text-emerald-400/90">
-                    ✓ 3 files patched · 18/18 tests passed · checkpoint #a41f saved
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Full-width 4-Column Engineering Proof Strip */}
-          <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-6 border-y border-zinc-800/80 py-6">
-            <div>
-              <p className="font-mono text-xl font-semibold text-zinc-100 tabular-nums">
-                macOS &amp; Win
-              </p>
-              <p className="text-xs text-zinc-400 mt-1">
-                Native Homebrew, PowerShell, WinGet, and Linux builds
-              </p>
-            </div>
-            <div>
-              <p className="font-mono text-xl font-semibold text-zinc-100 tabular-nums">
-                4+ Providers
-              </p>
-              <p className="text-xs text-zinc-400 mt-1">
-                Claude, Gemini, GPT-5 Codex, and local Ollama
-              </p>
-            </div>
-            <div>
-              <p className="font-mono text-xl font-semibold text-zinc-100 tabular-nums">
-                Per-Turn /undo
-              </p>
-              <p className="text-xs text-zinc-400 mt-1">
-                Atomic edit checkpoints separate from your Git index
-              </p>
-            </div>
-            <div>
-              <p className="font-mono text-xl font-semibold text-zinc-100 tabular-nums">
-                Native MCP
-              </p>
-              <p className="text-xs text-zinc-400 mt-1">
-                Postgres, GitHub, Linear, Sentry, and custom tools
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Interactive Agent Playground */}
-        <AgentPlayground externalCommand={externalCommand} />
-
-        {/* Architecture & Capabilities */}
-        <CapabilitiesSection />
-
-        {/* Interactive CLI & Slash Command Reference */}
-        <CommandReference onRunInPlayground={handleRunInPlayground} />
-
-        {/* Transparent Comparison Matrix */}
-        <ComparisonSection />
-
-        {/* OS Installation (macOS / Windows / Linux) & Telegram Daily Status */}
-        <InstallSection />
-
-        {/* Live Persistent Community Forum */}
-        <CommunityForum />
-
-        {/* Open Source & Pull Requests — Built Yourself Callout */}
-        <section
-          id="contribute"
-          className="mx-auto max-w-6xl px-6 py-20 border-t border-zinc-800/70"
-        >
-          <div className="rounded-xl border border-zinc-800 bg-[#111114] p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-            <div className="max-w-2xl space-y-3">
-              <p className="text-xs font-mono text-amber-400">
-                Open Source · Pull Requests Welcome
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-100">
-                Want a feature or fix? Build it yourself and send a PR.
-              </h2>
-              <p className="text-sm sm:text-base leading-relaxed text-zinc-400">
-                SwordCLI is built in the open without VC funding or a paid
-                company behind it. The builder is tired of building everything
-                alone without money—so if SwordCLI is missing a provider, a
-                Windows edge-case fix, or a command you need, fork the
-                repository and open a pull request on GitHub.
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
-              <a
-                href={COMMUNITY_LINKS.githubPrUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-zinc-950 bg-amber-400 hover:bg-amber-300 rounded-md transition-colors whitespace-nowrap shrink-0"
-              >
-                <GitPullRequest className="h-4 w-4" aria-hidden="true" />
-                Open a Pull Request on GitHub
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-
-              <a
-                href={COMMUNITY_LINKS.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium text-zinc-200 hover:text-zinc-100 border border-zinc-800 hover:border-zinc-700 bg-[#09090b] rounded-md transition-colors whitespace-nowrap shrink-0"
-              >
-                View Repository on GitHub
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      {/* Quiet Footer */}
-      <footer className="border-t border-zinc-800/80 bg-[#09090b]">
-        <div className="mx-auto max-w-6xl px-6 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-          <div className="space-y-1">
-            <span className="font-display text-base font-bold text-zinc-100">
-              SwordCLI
-            </span>
-            <p className="text-xs text-zinc-500">
-              MIT License · Open-source coding agent built for terminal-native
-              engineers
-            </p>
-          </div>
-
-          <nav
-            aria-label="Footer navigation"
-            className="flex flex-wrap items-center gap-6 text-xs text-zinc-400"
-          >
-            <a href="#playground" className="hover:text-zinc-100 transition-colors">
-              Playground
-            </a>
-            <a href="#install" className="hover:text-zinc-100 transition-colors">
-              Install
-            </a>
-            <a href="#community" className="hover:text-zinc-100 transition-colors">
-              Community
-            </a>
-            <a
-              href={COMMUNITY_LINKS.telegramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-zinc-100 transition-colors"
-            >
-              Telegram Status
-            </a>
-            <a
-              href={COMMUNITY_LINKS.githubPrUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-amber-300 transition-colors font-medium text-zinc-200"
-            >
-              GitHub Pull Requests
-            </a>
-          </nav>
+      <section className="relative isolate mx-auto flex min-h-[690px] max-w-7xl items-center px-6 py-24">
+        <div className="absolute inset-0 -z-10">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_35%,rgba(55,82,112,.28),transparent_52%),linear-gradient(110deg,#080b10_8%,rgba(8,11,16,.72)_55%,#080b10_100%)]"/>
+          <div className="absolute bottom-0 left-0 right-0 h-56 bg-gradient-to-t from-[#080b10] to-transparent"/>
+          <div className="absolute right-[8%] top-[12%] h-[420px] w-[420px] rounded-full border border-amber-100/10 shadow-[0_0_120px_rgba(196,153,77,.08)]"/>
+          <div className="absolute right-[15%] top-[20%] h-[300px] w-[300px] rounded-full border border-sky-100/10"/>
+          <div className="absolute bottom-20 right-[13%] hidden h-64 w-px rotate-[38deg] bg-gradient-to-b from-transparent via-amber-100/50 to-transparent lg:block"/>
+          <div className="absolute bottom-12 right-[27%] hidden h-72 w-px -rotate-[51deg] bg-gradient-to-b from-transparent via-sky-100/40 to-transparent lg:block"/>
         </div>
+        <div className="max-w-3xl">
+          <p className="mb-6 flex items-center gap-3 font-mono text-xs uppercase tracking-[.32em] text-amber-200/80"><span className="h-px w-10 bg-amber-200/60"/> A hall for builders</p>
+          <h1 className="max-w-3xl text-5xl font-semibold leading-[1.04] tracking-tight sm:text-7xl">When the fighting ends,<br/><span className="text-amber-100">the swords remain.</span></h1>
+          <p className="mt-8 max-w-xl text-lg leading-8 text-zinc-300">A place for tools, ideas, and people determined to make things better. We build with curiosity, act with responsibility, and work toward a world where capability serves peace.</p>
+          <div className="mt-10 flex flex-wrap gap-4">
+            <a href="#purpose" className="rounded-full bg-amber-200 px-6 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-amber-100">Discover the purpose <ArrowUpRight className="ml-2 inline" size={15}/></a>
+            <a href="#products" className="rounded-full border border-white/15 px-6 py-3 text-sm text-zinc-200 transition hover:border-amber-100/50 hover:text-amber-100">Enter the hall</a>
+          </div>
+        </div>
+        <div className="pointer-events-none absolute bottom-0 right-6 hidden w-[38%] lg:block" aria-hidden="true">
+          <div className="relative h-80">
+            <div className="absolute bottom-10 left-1/2 h-52 w-2 -rotate-[28deg] rounded-full bg-gradient-to-b from-amber-100 via-zinc-300 to-zinc-700 shadow-[0_0_35px_rgba(240,210,150,.2)]"/>
+            <div className="absolute bottom-20 left-[34%] h-2 w-52 -rotate-[28deg] rounded-full bg-amber-200/80"/>
+            <div className="absolute bottom-5 left-[14%] h-24 w-48 rotate-[-9deg] rounded-[50%] border border-zinc-500/25 bg-zinc-700/10"/>
+            <div className="absolute bottom-4 right-[4%] h-28 w-44 rotate-[12deg] rounded-[50%] border border-zinc-500/25 bg-zinc-700/10"/>
+            <p className="absolute bottom-0 left-1/3 font-mono text-[9px] uppercase tracking-[.3em] text-zinc-500">The field grows quiet</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="purpose" className="mx-auto grid max-w-7xl gap-12 border-t border-white/10 px-6 py-24 md:grid-cols-[.8fr_1.2fr]">
+        <div><p className="font-mono text-xs uppercase tracking-[.3em] text-amber-200/70">01 / The purpose</p><h2 className="mt-5 text-4xl font-semibold leading-tight">Strength is not the end.<br/>Peace is.</h2></div>
+        <div className="max-w-2xl space-y-5 text-lg leading-8 text-zinc-400">
+          <p>Sword Hall takes its name from the place where weapons are laid down. The swords scattered across the field are reminders of conflicts that should not have been necessary—and of the responsibility that comes with having power.</p>
+          <p>Our purpose is to bring peace back into the world by making useful knowledge and capable tools accessible. We believe technology should help people create, understand, protect, repair, and solve—not dominate.</p>
+        </div>
+      </section>
+
+      <section id="products" className="border-y border-white/10 bg-[#0d121a]">
+        <div className="mx-auto max-w-7xl px-6 py-24">
+          <div className="flex flex-wrap items-end justify-between gap-6"><div><p className="font-mono text-xs uppercase tracking-[.3em] text-amber-200/70">02 / The forge</p><h2 className="mt-4 text-4xl font-semibold">Things we build.</h2><p className="mt-3 max-w-xl text-zinc-400">A growing collection of independent tools and products. SwordCLI is the first one through the hall.</p></div><span className="font-mono text-xs text-zinc-500">MORE PRODUCTS WILL FOLLOW</span></div>
+          <div className="mt-12 grid gap-5 md:grid-cols-2">
+            {products.map((product) => { const Icon = product.icon; return <article key={product.name} className="group rounded-2xl border border-white/10 bg-[#090e15] p-8 transition hover:border-amber-200/40"><div className="flex items-start justify-between"><span className="grid h-12 w-12 place-items-center rounded-xl border border-amber-200/20 bg-amber-200/5 text-amber-100"><Icon size={22}/></span><span className="font-mono text-[10px] uppercase tracking-wider text-emerald-300/80">{product.status}</span></div><p className="mt-8 font-mono text-xs uppercase tracking-[.2em] text-zinc-500">{product.category}</p><h3 className="mt-2 text-3xl font-semibold">{product.name}</h3><p className="mt-4 max-w-lg leading-7 text-zinc-400">{product.description}</p><Link href={product.href} className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-amber-100 transition group-hover:gap-3">Discover the product <ArrowUpRight size={16}/></Link></article>; })}
+            <article className="flex min-h-64 flex-col justify-center rounded-2xl border border-dashed border-white/10 p-8 text-zinc-500"><Wrench size={22}/><h3 className="mt-5 text-xl text-zinc-300">The next blade is being forged.</h3><p className="mt-2 max-w-sm text-sm leading-6">New tools will join the hall as they are ready. We would rather release something useful than announce something unfinished.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="story" className="mx-auto grid max-w-7xl gap-12 px-6 py-24 md:grid-cols-[.8fr_1.2fr]">
+        <div><p className="font-mono text-xs uppercase tracking-[.3em] text-amber-200/70">03 / The path</p><h2 className="mt-5 text-4xl font-semibold leading-tight">Built by following questions.</h2></div>
+        <div className="max-w-2xl"><p className="text-lg leading-8 text-zinc-400">The work began with small experiments: voice commands, then AI, then systems built around it. Each project raised a harder question. That path moved through operating systems, hardware controlled over networks, focused browsing, and tools for people who build.</p><p className="mt-5 text-lg leading-8 text-zinc-400">The lesson was simple: certificates and plans matter less than the things we learn by making. Sword Hall is where that habit becomes a shared workshop—where experiments become tools, and tools become something others can build on.</p><div className="mt-9 grid grid-cols-2 gap-4"><div className="rounded-xl border border-white/10 p-5"><Compass className="text-amber-100" size={20}/><p className="mt-3 font-semibold">Stay curious</p><p className="mt-1 text-sm text-zinc-500">Question the system. Understand how it works.</p></div><div className="rounded-xl border border-white/10 p-5"><Shield className="text-amber-100" size={20}/><p className="mt-3 font-semibold">Build responsibly</p><p className="mt-1 text-sm text-zinc-500">Use capability to protect, repair, and create.</p></div></div></div>
+      </section>
+
+      <footer className="border-t border-white/10">
+        <div className="mx-auto flex max-w-7xl flex-col gap-5 px-6 py-10 text-sm text-zinc-500 sm:flex-row sm:items-center sm:justify-between"><div><p className="font-semibold tracking-[.2em] text-zinc-300">SWORD HALL</p><p className="mt-2">Many swords. One purpose: peace.</p></div><div className="flex gap-6"><a className="hover:text-white" href="https://github.com/BayazidHabibSiddikee">GitHub</a><Link className="hover:text-white" href="/products/sword-cli">SwordCLI</Link><a className="hover:text-white" href="https://github.com/BayazidHabibSiddikee/Sword-CLI">Source</a></div></div>
       </footer>
-    </div>
+    </main>
   );
 }

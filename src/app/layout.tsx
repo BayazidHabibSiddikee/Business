@@ -30,13 +30,13 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "SwordCLI — Autonomous Terminal Coding Agent",
+  title: "Sword Hall — Tools for a More Peaceful World",
   description:
-    "Official site for SwordCLI — an autonomous terminal coding agent for whole-repo edits, sandboxed execution, and model-agnostic workflows.",
+    "A hall for tools, ideas, and people determined to make things better. Built with curiosity, responsibility, and a purpose of peace.",
   openGraph: {
-    title: "SwordCLI — Autonomous Terminal Coding Agent",
+    title: "Sword Hall — Tools for a More Peaceful World",
     description:
-      "Official site for SwordCLI — an autonomous terminal coding agent for whole-repo edits, sandboxed execution, and model-agnostic workflows.",
+      "A hall for tools, ideas, and people determined to make things better. Built with curiosity, responsibility, and a purpose of peace.",
   },
 };
 

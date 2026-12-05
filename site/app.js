@@ -193,32 +193,11 @@ function initCopyButtons() {
   });
 }
 
-/* ---------- Lightbox ---------- */
-function initLightbox() {
-  const lb = document.getElementById("lightbox");
-  const lbImg = document.getElementById("lightboxImg");
-  const lbClose = document.getElementById("lightboxClose");
-  if (!lb || !lbImg || !lbClose) return;
-
-  document.querySelectorAll(".gallery img").forEach((img) => {
-    img.addEventListener("click", () => {
-      lbImg.src = img.src;
-      lbImg.alt = img.alt;
-      lb.hidden = false;
-    });
-  });
-  const close = () => { lb.hidden = true; lbImg.src = ""; };
-  lbClose.addEventListener("click", close);
-  lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !lb.hidden) close(); });
-}
-
 /* ---------- Boot ---------- */
 document.getElementById("year").textContent = String(new Date().getFullYear());
 playTerminal();
 initTabs();
 initCopyButtons();
-initLightbox();
 initNav();
 initReveal();
 initWaitlist();

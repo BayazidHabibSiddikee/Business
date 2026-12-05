@@ -58,7 +58,7 @@
       <div class="glow glow-a"></div><div class="glow glow-b"></div>
       <div class="wrap hero-grid">
         <div class="hero-copy reveal">
-          <div class="eyebrow"><span class="pulse"></span> Platform Preview · Local-first · MIT licensed</div>
+          <div class="eyebrow"><span class="pulse"></span> Linux Preview Release · Local-first · MIT licensed</div>
           <h1>Built for hackers and engineers.<br><span class="grad">Open to everyone.</span></h1>
           <p class="lede">A local-first AI workspace for everyone who wants to build, break, understand, and improve technology. Engineer systems, automate workflows, inspect code, experiment with agents, and explore security on systems you own or are authorised to test.</p>
           <div class="hero-actions">
@@ -67,7 +67,7 @@
           </div>
           <div class="hero-meta">
             <span><svg class="ico"><use href="#i-check"/></svg> Node.js 22+</span>
-            <span><svg class="ico"><use href="#i-check"/></svg> Cross-platform installers</span>
+            <span><svg class="ico"><use href="#i-check"/></svg> Linux installer</span>
             <span><svg class="ico"><use href="#i-check"/></svg> 390+ automated tests</span>
           </div>
         </div>
@@ -101,8 +101,7 @@
 
         <div class="install-box reveal">
           <div class="install-tabs" role="tablist" aria-label="Installation platforms">
-            <button role="tab" aria-selected="true" aria-controls="inst-unix" id="instbtn-unix">Linux / macOS</button>
-            <button role="tab" aria-selected="false" aria-controls="inst-win" id="instbtn-win">Windows (PowerShell)</button>
+            <button role="tab" aria-selected="true" aria-controls="inst-unix" id="instbtn-unix">Linux</button>
             <button role="tab" aria-selected="false" aria-controls="inst-manual" id="instbtn-manual">Manual / Full Stack</button>
           </div>
 
@@ -116,16 +115,6 @@
             <p class="install-sub">Manage anytime: <code>~/.sword-cli/scripts/install.sh --doctor</code> · <code>--update</code> · <code>--uninstall</code></p>
           </div>
 
-          <div class="install-panel" role="tabpanel" id="inst-win" aria-labelledby="instbtn-win" hidden>
-            <div class="copy-row">
-              <pre><code>irm https://raw.githubusercontent.com/BayazidHabibSiddikee/Sword-CLI/main/scripts/install.ps1 | iex</code></pre>
-              <button class="btn btn-sm btn-outline copy-btn" data-copy="irm https://raw.githubusercontent.com/BayazidHabibSiddikee/Sword-CLI/main/scripts/install.ps1 | iex">
-                <svg class="ico"><use href="#i-copy"/></svg> <span>Copy</span>
-              </button>
-            </div>
-            <p class="install-sub">PowerShell one-liner. Verifies Node.js 22+ and links the <code>sword</code> command.</p>
-          </div>
-
           <div class="install-panel" role="tabpanel" id="inst-manual" aria-labelledby="instbtn-manual" hidden>
             <div class="copy-row">
               <pre><code>git clone https://github.com/BayazidHabibSiddikee/Sword-CLI.git &amp;&amp; cd Sword-CLI &amp;&amp; npm install &amp;&amp; ./sword.mjs up</code></pre>
@@ -136,11 +125,7 @@
             <p class="install-sub">Starts Companion API + Web UI at <code>http://127.0.0.1:3553</code> (<code>/keys</code>, <code>/agent</code>, <code>/connections</code>, <code>/knowledge</code>).</p>
           </div>
 
-          <div class="platform-strip">
-            <span class="plat-pill ok"><strong>Linux</strong> · Passed</span>
-            <span class="plat-pill warn"><strong>Windows</strong> · Testing</span>
-            <span class="plat-pill exp"><strong>macOS</strong> · Experimental</span>
-          </div>
+          <div class="platform-strip"><span class="plat-pill ok"><strong>Linux</strong> · Preview release</span></div>
         </div>
       </div>
     </section>

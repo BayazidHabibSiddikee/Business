@@ -11,8 +11,7 @@ export function InstallSection() {
   const activeMethod =
     INSTALL_METHODS.find((m) => m.id === selectedInstall) ?? INSTALL_METHODS[0];
 
-  const isWindows = activeMethod.id === "windows";
-  const promptChar = isWindows ? "PS>" : "$";
+  const promptChar = "$";
 
   const quickstartSteps = [
     {

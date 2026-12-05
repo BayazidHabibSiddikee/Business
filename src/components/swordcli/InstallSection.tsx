@@ -55,19 +55,17 @@ export function InstallSection() {
       className="mx-auto max-w-6xl px-6 py-20 border-t border-zinc-800/70"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        {/* Left: OS-Specific Installation (macOS, Windows, Linux, npm) */}
+        {/* Left: Linux preview installation */}
         <div className="lg:col-span-7 space-y-8">
           <div className="space-y-3">
             <p className="text-xs font-medium text-zinc-400">
-              Install · macOS, Windows &amp; Linux
+              Install · Linux preview
             </p>
             <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-100">
-              Install SwordCLI on your machine in under a minute
+              Install SwordCLI on Linux
             </h2>
             <p className="text-base leading-relaxed text-zinc-400">
-              Native builds for macOS (Apple Silicon &amp; Intel), Windows 10/11
-              (PowerShell, WinGet, WSL2), and Linux. No account lock-in and no
-              remote code upload required.
+              The current preview provides a source installer for Linux with Node.js 22+. Windows and macOS support are planned for a later release. The companion service is local-first; do not expose it publicly.
             </p>
           </div>
 

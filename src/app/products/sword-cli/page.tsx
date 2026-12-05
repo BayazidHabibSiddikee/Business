@@ -92,7 +92,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right Column: OS-Aware Quick Install Card (macOS, Windows, Linux, npm) */}
+            {/* Right Column: Linux Quick Install Card */}
             <div className="lg:col-span-5 flex flex-col justify-between rounded-xl border border-zinc-800/80 bg-[#111114] p-6 space-y-6">
               <div className="space-y-4">
                 <div className="flex items-center justify-between gap-2 border-b border-zinc-800/80 pb-3">

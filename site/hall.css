@@ -45,7 +45,6 @@
 .wallet-address{display:block;max-width:100%;overflow-wrap:anywhere;margin-top:13px;padding:13px 15px;border:1px solid #455970;background:#080c12;color:#c4d2e1;font:400 .72rem/1.7 var(--mono)}
 
 /* Sword Hall visual refresh — obsidian, amber, and engineered restraint */
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 :root{--bg:#09090b;--panel:#101014;--panel2:#15151b;--line:rgba(255,255,255,.11);--text:#f1f0eb;--muted:#a1a1aa;--blue:#fbbf24;--gold:#f59e0b;--mono:'JetBrains Mono',monospace;--sans:'Plus Jakarta Sans',sans-serif;--serif:'Bricolage Grotesque',sans-serif}
 body{background:var(--bg);font-family:var(--sans);color:var(--text)}
 .topbar{background:rgba(9,9,11,.88);border-bottom-color:#2a292f}

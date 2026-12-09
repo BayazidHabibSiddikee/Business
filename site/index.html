@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://swordhall.tech/">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Sword Hall","url":"https://swordhall.tech/","logo":"https://swordhall.tech/hall.svg","description":"An independent engineering initiative working across software, security research, embedded systems, robotics, control theory, and computational design.","email":"hello@swordhall.tech","contactPoint":{"@type":"ContactPoint","contactType":"technical support","email":"support@swordhall.tech","availableLanguage":"English"},"sameAs":["https://github.com/BayazidHabibSiddikee"]}</script>
   <link rel="icon" href="hall.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="hall.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">\n  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">\n  <link rel="stylesheet" href="hall.css">
 </head>
 <body>
   <header class="topbar">
@@ -142,5 +142,19 @@
     </section>
   </main>
   <footer class="footer"><a class="brand" href="#top"><img src="hall.svg" alt="" width="28" height="28"><span>SWORD HALL</span></a><p>Built with purpose. Open to builders.</p><div class="footer-contact"><a href="/support/">Support portal</a><a href="mailto:hello@swordhall.tech">hello@swordhall.tech</a><a href="mailto:business@swordhall.tech">business@swordhall.tech</a></div><a class="footer-product" href="https://cli.swordhall.tech/">SwordCLI product page ↗</a><span>© 2026 Sword Hall</span></footer>
-<script>\n  const menuToggle = document.getElementById("menuToggle");\n  const topbar = document.querySelector(".topbar");\n  const nav = document.getElementById("main-navigation");\n  menuToggle?.addEventListener("click", () => {\n    const open = menuToggle.getAttribute("aria-expanded") === "true";\n    menuToggle.setAttribute("aria-expanded", String(!open));\n    topbar.classList.toggle("nav-open", !open);\n  });\n  nav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {\n    topbar.classList.remove("nav-open");\n    menuToggle?.setAttribute("aria-expanded", "false");\n  }));\n</script>\n</body>
+<script>
+  const menuToggle = document.getElementById("menuToggle");
+  const topbar = document.querySelector(".topbar");
+  const nav = document.getElementById("main-navigation");
+  menuToggle?.addEventListener("click", () => {
+    const open = menuToggle.getAttribute("aria-expanded") === "true";
+    menuToggle.setAttribute("aria-expanded", String(!open));
+    topbar.classList.toggle("nav-open", !open);
+  });
+  nav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+    topbar.classList.remove("nav-open");
+    menuToggle?.setAttribute("aria-expanded", "false");
+  }));
+</script>
+</body>
 </html>

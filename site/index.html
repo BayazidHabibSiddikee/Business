@@ -3,26 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#090b10">
-  <title>Sword Hall — Engineering beyond the interface</title>
-  <meta name="description" content="An independent engineering forge working across software, offensive security research, embedded systems, robotics, control theory, and computational design.">
+  <meta name="theme-color" content="#09090b">
+  <title>Sword Hall — Engineering across software and physical systems</title>
+  <meta name="description" content="An independent multidisciplinary engineering forge working across software, offensive security research, embedded firmware, electronics, robotics, control systems, and computational design.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Sword Hall — Engineering beyond the interface">
-  <meta property="og:description" content="A multidisciplinary hall for builders, researchers, hackers, and engineers.">
+  <meta property="og:title" content="Sword Hall — Engineering across software and physical systems">
+  <meta property="og:description" content="An independent multidisciplinary engineering forge for software, security research, embedded systems, electronics, and robotics.">
   <meta property="og:url" content="https://swordhall.tech/">
   <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://swordhall.tech/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Sword Hall","url":"https://swordhall.tech/","logo":"https://swordhall.tech/hall.svg","description":"An independent engineering initiative working across software, security research, embedded systems, robotics, control theory, and computational design.","email":"hello@swordhall.tech","contactPoint":{"@type":"ContactPoint","contactType":"technical support","email":"support@swordhall.tech","availableLanguage":"English"},"sameAs":["https://github.com/BayazidHabibSiddikee"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Sword Hall","url":"https://swordhall.tech/","logo":"https://swordhall.tech/hall.svg","description":"An independent multidisciplinary engineering forge working across software, offensive security research, embedded firmware, electronics, robotics, control systems, and computational design.","email":"hello@swordhall.tech","contactPoint":{"@type":"ContactPoint","contactType":"technical support","email":"support@swordhall.tech","availableLanguage":"English"},"sameAs":["https://github.com/BayazidHabibSiddikee"]}</script>
   <link rel="icon" href="hall.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="hall.css">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="#top" aria-label="Sword Hall home"><img src="hall.svg" alt="" width="34" height="34"><span>SWORD HALL</span></a>
-    <nav aria-label="Main navigation">
-      <a href="#purpose">About</a><a href="#products">Work</a><a href="#fund">Builder's Fund</a><a href="/support/">Support</a>
+    <nav aria-label="Main navigation" id="main-navigation">
+      <a href="#purpose">About</a><a href="#disciplines">Disciplines</a><a href="#products">Projects</a><a href="#fund">Builder's Fund</a><a href="/support/">Support</a>
     </nav>
-    <a class="top-cta" href="#products">Explore the forge <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span></button>
+    <a class="top-cta" href="https://cli.swordhall.tech/">Explore SwordCLI <span>↗</span></a>
   </header>
 
   <main id="top">
@@ -89,12 +93,12 @@
       <article class="product-card">
         <div class="product-emblem"><img src="hall.svg" alt="" width="72" height="72"><span>PRODUCT 001</span></div>
         <div class="product-main">
-          <div class="product-status">AVAILABLE · LINUX PREVIEW</div>
+          <div class="product-status">AVAILABLE · NATIVE LINUX INSTALL</div>
           <h3>SwordCLI</h3>
           <p class="product-tagline">An agentic command centre for people who build.</p>
           <p>Bring models, tools, knowledge, and engineering workflows into one terminal workspace. Configure agents through the web interface, then work from the TUI—with code, local files, MCP integrations, and controlled tool execution.</p>
-          <div class="product-tags"><span>AI agents</span><span>Terminal-first</span><span>MCP</span><span>Open source</span></div>
-          <div class="product-actions"><a class="button primary" href="https://swordcli.swordhall.tech/">Open SwordCLI <span>↗</span></a><a class="text-link" href="https://github.com/BayazidHabibSiddikee/Sword-CLI" target="_blank" rel="noopener">Source on GitHub ↗</a></div>
+          <div class="product-tags"><span>Security research</span><span>Mechatronics</span><span>Embedded systems</span><span>Robotics</span><span>Open source</span></div>
+          <div class="product-actions"><a class="button primary" href="https://cli.swordhall.tech/">Open SwordCLI <span>↗</span></a><a class="text-link" href="https://github.com/BayazidHabibSiddikee/Sword-CLI" target="_blank" rel="noopener">Source on GitHub ↗</a><a class="text-link" href="https://cli.swordhall.tech/#install">Install SwordCLI ↗</a></div>
         </div>
         <div class="product-aside"><div class="big-number">001</div><span>THE FIRST BLADE</span><div class="aside-line"></div><span>BUILT FOR HACKERS<br>AND ENGINEERS.<br>OPEN TO EVERYONE.</span></div>
       </article>
@@ -140,6 +144,20 @@
       </div>
     </section>
   </main>
-  <footer class="footer"><a class="brand" href="#top"><img src="hall.svg" alt="" width="28" height="28"><span>SWORD HALL</span></a><p>Built with purpose. Open to builders.</p><div class="footer-contact"><a href="/support/">Support portal</a><a href="mailto:hello@swordhall.tech">hello@swordhall.tech</a><a href="mailto:business@swordhall.tech">business@swordhall.tech</a></div><span>© 2026 Sword Hall</span></footer>
+  <footer class="footer"><a class="brand" href="#top"><img src="hall.svg" alt="" width="28" height="28"><span>SWORD HALL</span></a><p>Built with purpose. Open to builders.</p><div class="footer-contact"><a href="/support/">Support portal</a><a href="mailto:hello@swordhall.tech">hello@swordhall.tech</a><a href="mailto:business@swordhall.tech">business@swordhall.tech</a></div><a class="footer-product" href="https://cli.swordhall.tech/">SwordCLI product page ↗</a><span>© 2026 Sword Hall</span></footer>
+<script>
+  const menuToggle = document.getElementById("menuToggle");
+  const topbar = document.querySelector(".topbar");
+  const nav = document.getElementById("main-navigation");
+  menuToggle?.addEventListener("click", () => {
+    const open = menuToggle.getAttribute("aria-expanded") === "true";
+    menuToggle.setAttribute("aria-expanded", String(!open));
+    topbar.classList.toggle("nav-open", !open);
+  });
+  nav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+    topbar.classList.remove("nav-open");
+    menuToggle?.setAttribute("aria-expanded", "false");
+  }));
+</script>
 </body>
 </html>

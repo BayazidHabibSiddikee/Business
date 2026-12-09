@@ -43,3 +43,65 @@
 @media(max-width:650px){.discipline-grid,.people-grid{grid-template-columns:1fr}.discipline-grid article{min-height:0;padding:20px}.people-grid article{min-height:0}.fund{padding-top:80px}.fund-panel{padding:22px}.fund-actions{align-items:flex-start;flex-direction:column}}
 
 .wallet-address{display:block;max-width:100%;overflow-wrap:anywhere;margin-top:13px;padding:13px 15px;border:1px solid #455970;background:#080c12;color:#c4d2e1;font:400 .72rem/1.7 var(--mono)}
+
+/* Sword Hall visual refresh — obsidian, amber, and engineered restraint */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+:root{--bg:#09090b;--panel:#101014;--panel2:#15151b;--line:rgba(255,255,255,.11);--text:#f1f0eb;--muted:#a1a1aa;--blue:#fbbf24;--gold:#f59e0b;--mono:'JetBrains Mono',monospace;--sans:'Plus Jakarta Sans',sans-serif;--serif:'Bricolage Grotesque',sans-serif}
+body{background:var(--bg);font-family:var(--sans);color:var(--text)}
+.topbar{background:rgba(9,9,11,.88);border-bottom-color:#2a292f}
+.brand{font-family:var(--mono);letter-spacing:.18em}
+.brand img{filter:drop-shadow(0 0 12px #fbbf2440)}
+.topbar nav a,.top-cta{font-family:var(--mono);font-size:.64rem;letter-spacing:.08em}
+.topbar nav a:hover{color:var(--gold)}
+.top-cta{border-color:#72551b;color:var(--gold);transition:.2s}
+.top-cta:hover{background:#fbbf2415;border-color:var(--gold)}
+.menu-toggle{display:none;background:transparent;border:1px solid #3a3425;border-radius:4px;padding:9px;cursor:pointer}
+.menu-toggle span{display:block;width:18px;height:1px;background:#f4c65d;margin:4px}
+.hero{background:radial-gradient(ellipse at 78% 38%,#5a3b111f 0,transparent 44%),linear-gradient(120deg,#09090b 20%,#101014 100%)}
+.hero:after{background:linear-gradient(90deg,#09090b 0%,transparent 70%),linear-gradient(0deg,#09090b 0%,transparent 23%)}
+.eyebrow,.section-index,.product-status,.art-label,.art-caption,.hero-bottom,.product-emblem span,.product-aside span,.future-label,.creed-signoff{color:#d6a83e}
+.eyebrow i{background:var(--amber);box-shadow:0 0 14px #fbbf2480}
+h1,h2,h3{font-family:var(--serif);letter-spacing:-.035em}
+h1{font-weight:700}
+h1 em,h2 em{color:var(--amber)}
+.hero-lede,.purpose-copy,.section-heading>p,.product-main>p:not(.product-tagline),.creed-copy{color:#aaa8b1}
+.button{font-family:var(--mono);border-radius:4px}
+.button.primary{background:var(--amber);border-color:var(--amber);color:#17130a}
+.button.primary:hover{background:#ffd45b;border-color:#ffd45b}
+.button.quiet{border-color:#3b3940;color:#dedbe2}
+.note-line{background:var(--amber)}
+.section{border-top-color:#29282f}
+.purpose{background:linear-gradient(180deg,#0d0d12,#0a0a0d)}
+.principles article{border-top-color:#5c481e}
+.principles article span{color:var(--amber)}
+.products{background:#09090b}
+.product-card{background:linear-gradient(125deg,#15151b,#0d0d11);border-color:#51401f}
+.product-status{color:#a8d2b0}
+.product-tagline{color:#f0c35b}
+.product-tags span{border-color:#51452d;color:#d5c59f}
+.big-number{color:var(--amber)}
+.aside-line{background:var(--amber)}
+.future-row{border-color:#45381f}
+.future-mark{color:var(--amber)}
+.creed{background:radial-gradient(ellipse at center,#292012 0,#0a0a0d 62%)}
+.creed-mark{color:var(--amber)}
+.creed-signoff{color:var(--amber)}
+.fund{background:radial-gradient(ellipse at 15% 30%,#4a32151c 0,transparent 48%),#0a0a0d}
+.fund h2 em{color:var(--amber)}
+.fund-panel{border-color:#51401f;background:linear-gradient(145deg,#17150f,#0d0d11)}
+.fund-panel-label,.fund-panel li>b{color:var(--amber)}
+.fund-panel li{border-top-color:#393126}
+.fund-aside-note{color:#d7bf8c}
+.wallet-address{border-color:#51401f;background:#09090b;color:#e1d2ad}
+.footer{border-top-color:#2c2a30;background:#09090b}
+.footer .brand{color:#f1f0eb}
+.footer-contact a:hover,.footer-product:hover{color:var(--amber)}
+.footer-product{font:400 .62rem var(--mono);letter-spacing:.07em;color:#c5a354}
+@media(max-width:650px){
+  .menu-toggle{display:block;order:3}
+  .topbar nav{display:none;position:absolute;top:65px;left:0;right:0;padding:20px 22px 24px;background:#101014;border-bottom:1px solid #393126;flex-direction:column;gap:18px;align-items:stretch}
+  .topbar.nav-open nav{display:flex}
+  .topbar nav a{font-size:.72rem}
+  .top-cta{margin-left:auto;margin-right:10px}
+}
+@media(prefers-reduced-motion:reduce){.topbar nav,.top-cta,.button{transition:none!important}}

@@ -57,8 +57,7 @@ img, svg { display: block; }
   backdrop-filter: blur(18px);
 }
 .brand { display: inline-flex; align-items: center; gap: 13px; min-width: max-content; }
-.brand-mark { width: 29px; height: 29px; color: var(--amber); }
-.brand-mark svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: .95; }
+.brand-logo { width: 30px; height: 30px; object-fit: contain; filter: drop-shadow(0 0 9px rgba(239,162,27,.15)); }
 .brand-copy { display: flex; flex-direction: column; gap: 1px; }
 .brand-copy strong {
   font-family: var(--mono); font-size: 11px; line-height: 1.4;
@@ -105,11 +104,35 @@ img, svg { display: block; }
   mask-image: linear-gradient(to bottom, rgba(0,0,0,.35), transparent 85%);
 }
 .hero-sword {
-  position: absolute; z-index: 1; top: 5%; right: 6.5%; bottom: 7%;
-  width: min(43vw, 650px); opacity: .54; pointer-events: none;
-  filter: drop-shadow(0 12px 35px rgba(0,0,0,.65));
+  position: absolute; z-index: 1; top: 1%; right: 3.5%; bottom: 3%;
+  width: min(52vw, 760px); opacity: .72; pointer-events: none;
+  filter: drop-shadow(0 12px 40px rgba(0,0,0,.72));
+  mix-blend-mode: screen;
 }
-.hero-sword svg { width: 100%; height: 100%; }
+.hero-sword::after {
+  content: ""; position: absolute; inset: 12% 14%;
+  background: radial-gradient(ellipse, rgba(119,145,177,.13), transparent 67%);
+  filter: blur(22px); z-index: -1;
+}
+.hero-sword svg { width: 100%; height: 100%; overflow: visible; }
+.hero-sword .sword-motion {
+  transform-box: fill-box; transform-origin: 50% 50%;
+  animation: sword-float 12s ease-in-out infinite;
+}
+.hero-sword .blade-glint {
+  stroke-dasharray: 64 660; stroke-dashoffset: 660;
+  animation: sword-glint 7.5s ease-in-out infinite;
+}
+@keyframes sword-float {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50% { translate: 0 -11px; rotate: -.8deg; }
+}
+@keyframes sword-glint {
+  0%, 18% { stroke-dashoffset: 660; opacity: 0; }
+  26% { opacity: .75; }
+  48% { stroke-dashoffset: -64; opacity: .08; }
+  100% { stroke-dashoffset: -64; opacity: 0; }
+}
 .hero-content { position: relative; z-index: 3; width: min(100%, 1040px); }
 .eyebrow {
   display: flex; align-items: center; gap: 12px;
@@ -247,8 +270,12 @@ img, svg { display: block; }
 .art-caption-top { top: 23px; left: 25px; }
 .art-caption-bottom { right: 21px; bottom: 22px; }
 
-.project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
-.project-compact { min-height: 375px; padding: 30px 32px 28px; }
+.project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+.project-compact { min-height: 375px; padding: 30px 26px 28px; }
+.kathchorki-card { background: linear-gradient(145deg, rgba(38,31,23,.86), rgba(14,15,17,.96)); border-color: rgba(202,166,107,.22); }
+.kathchorki-card:hover { border-color: rgba(239,162,27,.48); }
+.kathchorki-mark { color: rgba(202,166,107,.2); }
+.kathchorki-mark span { color: rgba(202,166,107,.48); }
 .project-compact h3 { margin-top: 28px; font-size: clamp(2.4rem, 3.3vw, 3.3rem); }
 .project-compact .project-tagline { font-size: 12px; }
 .project-compact .project-description { max-width: 480px; }
@@ -297,7 +324,9 @@ img, svg { display: block; }
   border-top: 1px solid var(--line);
   background: radial-gradient(ellipse at 50% 100%, rgba(239,162,27,.055), transparent 48%), #090a0c;
 }
-.closing-mark { color: rgba(239,162,27,.65); font-size: 25px; margin-bottom: 17px; }
+.closing-mark { margin-bottom: 17px; opacity: .76; }
+.closing-mark img { width: 36px; height: 36px; object-fit: contain; filter: drop-shadow(0 0 14px rgba(239,162,27,.2)); }
+.closing-actions { display: flex; gap: 26px; flex-wrap: wrap; justify-content: center; }
 .closing-section .eyebrow { justify-content: center; color: #7d838c; }
 .closing-section h2 { margin-top: 25px; font-size: clamp(3.5rem, 7vw, 7rem); }
 .closing-section > p:not(.eyebrow) { max-width: 470px; margin: 23px 0 12px; color: #8d929a; font-size: 12px; }
@@ -306,7 +335,7 @@ img, svg { display: block; }
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
   border-top: 1px solid var(--line); background: #08090b;
 }
-.footer-brand .brand-mark { width: 25px; height: 25px; }
+.footer-brand .brand-logo { width: 27px; height: 27px; }
 .site-footer > p { margin: 0; color: #696e76; font-size: 10px; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 20px; }
 .site-footer nav a, .copyright { color: #777d85; font: 400 8px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
@@ -315,15 +344,17 @@ img, svg { display: block; }
 
 /* Mid-size screens */
 @media (max-width: 1060px) {
+  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero { padding-left: 7vw; padding-right: 7vw; }
   .hero h1 { font-size: clamp(4.4rem, 10vw, 7.5rem); }
-  .hero-sword { right: -3%; width: 49vw; opacity: .38; }
+  .hero-sword { right: -6%; width: 55vw; opacity: .46; }
   .hero-foot { gap: 9vw; }
   .project-featured { grid-template-columns: 105px minmax(0,1fr) minmax(190px,.55fr); gap: 25px; padding: 34px 28px; }
   .project-art { min-height: 280px; }
   .site-footer { flex-wrap: wrap; }
 }
 @media (max-width: 760px) {
+  .project-grid { grid-template-columns: 1fr; }
   .topbar { height: 68px; padding-inline: 22px; }
   .brand-mark { width: 27px; height: 27px; }
   .menu-toggle {
@@ -342,7 +373,7 @@ img, svg { display: block; }
   .nav-cta { justify-content: center; margin-top: 14px; min-height: 44px; }
   .hero { min-height: 760px; min-height: 100svh; padding: 120px 25px 120px; align-items: center; }
   .hero-grid { opacity: .06; }
-  .hero-sword { top: 14%; right: -27%; bottom: 9%; width: 92vw; opacity: .26; }
+  .hero-sword { top: 12%; right: -38%; bottom: 7%; width: 112vw; opacity: .35; }
   .hero h1 { margin-top: 42px; font-size: clamp(3.45rem, 13.7vw, 6.5rem); line-height: .86; letter-spacing: -.08em; }
   .hero h1 > span + span { margin-top: .25em; }
   .hero h1 em { margin-top: .23em; letter-spacing: -.09em; }
@@ -387,5 +418,6 @@ img, svg { display: block; }
   .fund-cta-row .button { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .hero-sword .sword-motion, .hero-sword .blade-glint { animation: none !important; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
